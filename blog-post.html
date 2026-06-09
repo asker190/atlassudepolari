@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="data:,">
+    <title id="post-meta-title">Yazı Yükleniyor... | Atlas Su Depoları</title>
+    <meta name="description" id="post-meta-desc" content="Atlas Su Depoları uzman makalesi.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .post-container { padding: 8rem 0 5rem; max-width: 800px; margin: 0 auto; }
+        .post-back { display: inline-flex; align-items: center; gap: 8px; color: var(--secondary); text-decoration: none; font-weight: 600; margin-bottom: 2rem; }
+        .post-back:hover { text-decoration: underline; }
+        .post-cover-img { width: 100%; height: 400px; object-fit: cover; border-radius: 20px; margin-bottom: 2.5rem; border: 1px solid rgba(255,255,255,0.08); }
+        .post-cat { display: inline-block; padding: 4px 14px; border-radius: 20px; background: rgba(0,180,216,0.15); color: var(--secondary); font-size: 0.8rem; font-weight: 700; text-transform: uppercase; margin-bottom: 1rem; }
+        .post-title { font-size: clamp(2rem, 5vw, 3rem); font-weight: 800; color: var(--text-light); line-height: 1.25; margin-bottom: 1rem; }
+        .post-date { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 2.5rem; display: flex; align-items: center; gap: 6px; }
+        .post-body { color: rgba(255,255,255,0.85); font-size: 1.1rem; line-height: 1.8; }
+        .post-body h2 { font-size: 1.7rem; color: #fff; margin: 2rem 0 1rem; }
+        .post-body h3 { font-size: 1.4rem; color: #fff; margin: 1.5rem 0 1rem; }
+        .post-body p { margin-bottom: 1.5rem; }
+        .post-body ul, .post-body ol { margin-left: 2rem; margin-bottom: 1.5rem; }
+        .post-body li { margin-bottom: 0.5rem; }
+        .post-not-found { text-align: center; padding: 5rem 2rem; }
+        .post-not-found h1 { font-size: 2.5rem; color: #fff; margin-bottom: 1.5rem; }
+    </style>
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav id="navbar" class="scrolled">
+        <div class="container">
+            <div class="logo"><a href="index.html">Atlas <span>Su Depoları</span></a></div>
+            <ul class="nav-links">
+                <li><a href="index.html#hero">Anasayfa</a></li>
+                <li><a href="index.html#about">Hakkımızda</a></li>
+                <li><a href="index.html#services">Ürünlerimiz</a></li>
+                <li><a href="index.html#gallery">Projelerimiz</a></li>
+                <li><a href="blog.html" class="active">Blog</a></li>
+                <li><a href="index.html#contact">İletişim</a></li>
+            </ul>
+            <div class="nav-cta"><a href="index.html#contact" class="btn">Ücretsiz Teklif Al</a></div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="post-container" id="post-content-area">
+            <div class="post-not-found" id="post-loading">
+                <h1>Makale Yükleniyor...</h1>
+                <p>Atlas Su Depoları bilgi merkezi veritabanı sorgulanıyor.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo"><a href="index.html">Atlas <span>Su Depoları</span></a></div>
+                <p>Endüstriyel su depolamada 25 yıllık mühendislik deneyimi.</p>
+            </div>
+            <p style="text-align:center;margin-top:2rem;color:var(--text-muted);font-size:0.85rem;">
+                &copy; 2026 Atlas Su Depoları ve Mekanik Sistemler. Tüm Hakları Saklıdır.
+            </p>
+        </div>
+    </footer>
+
+    <script src="database.js"></script>
+    <script src="blog-posts.js"></script>
+    <script>
+        async function loadBlogPost() {
+            const params = new URLSearchParams(location.search);
+            const slug = params.get('slug');
+            const container = document.getElementById('post-content-area');
+
+            if (!slug) {
+                renderNotFound();
+                return;
+            }
+
+            // 1. Load custom user-created database posts
+            let dbPosts = [];
+            try {
+                if (window.AtlasDatabase) {
+                    const data = await window.AtlasDatabase.getSiteData();
+                    if (data && data.posts) dbPosts = data.posts;
+                }
+                if (!dbPosts.length) {
+                    const ls = localStorage.getItem('AtlasDB');
+                    if (ls) { const d = JSON.parse(ls); if (d.posts) dbPosts = d.posts; }
+                }
+            } catch(e) {}
+
+            // 2. Load seed database posts
+            const seedPosts = window.ATLAS_BLOG_POSTS || [];
+            
+            // 3. Combine both lists
+            const allPosts = [...dbPosts, ...seedPosts];
+            const post = allPosts.find(p => p.slug === slug);
+
+            if (!post) {
+                renderNotFound();
+                return;
+            }
+
+            // 4. Update Meta Tags
+            document.title = `${post.title} | Atlas Su Depoları`;
+            document.getElementById('post-meta-title').textContent = `${post.title} | Atlas Su Depoları`;
+            if (post.meta) {
+                const metaDesc = document.querySelector('meta[name="description"]');
+                if (metaDesc) metaDesc.setAttribute('content', post.meta);
+            }
+
+            // 5. Render Post details
+            container.innerHTML = `
+                <a href="blog.html" class="post-back">← Blog'a Geri Dön</a>
+                <span class="post-cat">${post.category}</span>
+                <h1 class="post-title">${post.title}</h1>
+                <div class="post-date">🗓️ ${new Date(post.date).toLocaleDateString('tr-TR', {day:'numeric',month:'long',year:'numeric'})}</div>
+                ${post.cover ? `<img src="${post.cover}" alt="${post.title}" class="post-cover-img">` : ''}
+                <div class="post-body">
+                    ${post.content}
+                </div>
+            `;
+        }
+
+        function renderNotFound() {
+            const container = document.getElementById('post-content-area');
+            container.innerHTML = `
+                <div class="post-not-found">
+                    <h1>404 - Yazı Bulunamadı</h1>
+                    <p>Aradığınız makale yayından kaldırılmış veya taşınmış olabilir.</p>
+                    <a href="blog.html" class="btn" style="margin-top:1.5rem; display:inline-block;">Blog'a Geri Dön</a>
+                </div>
+            `;
+        }
+
+        async function loadSettings() {
+            let db = null;
+            try {
+                if (window.AtlasDatabase) {
+                    db = await window.AtlasDatabase.getSiteData();
+                }
+                if (!db) {
+                    const ls = localStorage.getItem('AtlasDB');
+                    if (ls) db = JSON.parse(ls);
+                }
+            } catch(e) {}
+
+            if (db && db.settings) {
+                const s = db.settings;
+                if (s.site) {
+                    const logoText = s.site.logoText || 'Atlas';
+                    const logoSpan = s.site.logoSpan || 'Su Depoları';
+                    const logoType = s.site.logoType || 'text';
+                    const logoImg = s.site.logoImg || '';
+                    
+                    const logoHTML = logoType === 'image' && logoImg 
+                        ? `<img src="${logoImg}" alt="${s.site.name || 'Logo'}" class="site-logo-img">`
+                        : `${logoText} <span>${logoSpan}</span>`;
+
+                    const logoLink = document.querySelector('.logo a');
+                    if (logoLink) logoLink.innerHTML = logoHTML;
+
+                    const footerLogoLink = document.querySelector('.footer-logo a');
+                    if (footerLogoLink) footerLogoLink.innerHTML = logoHTML;
+
+                    if (s.site.fontFamily) {
+                        let dynamicFontStyle = document.getElementById('dynamic-font-style');
+                        if (!dynamicFontStyle) {
+                            dynamicFontStyle = document.createElement('style');
+                            dynamicFontStyle.id = 'dynamic-font-style';
+                            document.head.appendChild(dynamicFontStyle);
+                        }
+                        dynamicFontStyle.innerHTML = `
+                            body, h1, h2, h3, h4, h5, h6, .logo a, .btn {
+                                font-family: '${s.site.fontFamily}', sans-serif !important;
+                            }
+                        `;
+                    }
+                }
+            }
+        }
+
+        loadSettings();
+        loadBlogPost();
+    </script>
+</body>
+</html>

@@ -1,0 +1,1551 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="data:,">
+    <title>Atlas Su Depoları | Modüler Su Deposu, GRP & Mekanik Tesisat Çözümleri</title>
+    <meta name="description"
+        content="Atlas Su Depoları; paslanmaz çelik modüler su depoları, galvaniz depolar, GRP su depoları ve mekanik tesisat çözümleri sunan lider mühendislik firmasıdır. Güvenli ve hijyenik su depolama sistemleri.">
+    <meta name="keywords"
+        content="su deposu, modüler su deposu, GRP su deposu, paslanmaz su deposu, galvaniz depo, mekanik tesisat, hidrofor sistemleri, yangın deposu, endüstriyel su depoları">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://atlassudepolari.com/">
+    <meta property="og:title" content="Atlas Su Depoları | Modüler Depolar & Mekanik Sistemler">
+    <meta property="og:description"
+        content="Güvenli, hijyenik ve dayanıklı modüler su deposu çözümleri. Atlas mühendislik güvencesiyle.">
+    <meta property="og:image" content="images/hero_tank.jpg">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://atlassudepolari.com/">
+    <meta property="twitter:title" content="Atlas Su Depoları | Modüler Depolar & Mekanik Sistemler">
+    <meta property="twitter:description"
+        content="Güvenli, hijyenik ve dayanıklı modüler su deposu çözümleri. Atlas mühendislik güvencesiyle.">
+    <meta property="twitter:image" content="images/hero_tank.jpg">
+
+    <link rel="canonical" href="https://atlassudepolari.com/">
+    <link rel="stylesheet" href="style.css">
+
+
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- Structured Data (JSON-LD) for SEO -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      "name": "Atlas Su Depoları ve Mekanik Sistemler",
+      "image": "images/hero_tank.jpg",
+      "url": "https://atlassudepolari.com",
+      "telephone": "+902125554433",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "İkitelli Organize Sanayi Bölgesi, Metal İş Sanayi Sitesi 15. Blok No:42",
+        "addressLocality": "Başakşehir",
+        "addressRegion": "İstanbul",
+        "postalCode": "34494",
+        "addressCountry": "TR"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 41.0782,
+        "longitude": 28.7954
+      },
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday"
+        ],
+        "opens": "08:30",
+        "closes": "18:30"
+      }
+    }
+    </script>
+
+    <!-- Database Layer -->
+    <script src="database.js"></script>
+
+    <!-- Dynamic Content Loader with XSS Protection -->
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            let db = null;
+            if (window.AtlasDatabase) {
+                db = await AtlasDatabase.getSiteData();
+            }
+            if (!db) {
+                let savedData = localStorage.getItem('AtlasDB');
+                if (savedData && savedData.includes('unsplash.com')) {
+                    localStorage.removeItem('AtlasDB');
+                    savedData = null;
+                }
+                if (savedData) {
+                    try {
+                        db = JSON.parse(savedData);
+                    } catch (e) { }
+                }
+            }
+
+            if (db) {
+                // Helper: strip admin-only attributes from saved HTML
+                const sanitizeHTML = (html) => {
+                    return html
+                        .replace(/\s?contenteditable="[^"]*"/g, '')
+                        .replace(/\s?outline:\s*[^;"]*(;)?/g, '')
+                        .replace(/<script\b[^>]*>([\s\S]*?)<\/script>/gim, '');
+                };
+
+                // --- WORDPRESS-STYLE SETTINGS LOADERS ---
+                if (db.settings) {
+                    const s = db.settings;
+
+                    // 1. SEO & Head Meta Tags
+                    if (s.seo) {
+                        if (s.seo.metaTitle) {
+                            document.title = s.seo.metaTitle;
+                            const ogTitle = document.querySelector('meta[property="og:title"]');
+                            if (ogTitle) ogTitle.content = s.seo.metaTitle;
+                            const twTitle = document.querySelector('meta[name="twitter:title"]');
+                            if (twTitle) twTitle.content = s.seo.metaTitle;
+                        }
+                        if (s.seo.metaDesc) {
+                            const desc = document.querySelector('meta[name="description"]');
+                            if (desc) desc.content = s.seo.metaDesc;
+                            const ogDesc = document.querySelector('meta[property="og:description"]');
+                            if (ogDesc) ogDesc.content = s.seo.metaDesc;
+                            const twDesc = document.querySelector('meta[name="twitter:description"]');
+                            if (twDesc) twDesc.content = s.seo.metaDesc;
+                        }
+                        if (s.seo.keywords) {
+                            const keyw = document.querySelector('meta[name="keywords"]');
+                            if (keyw) keyw.content = s.seo.keywords;
+                        }
+                    }
+
+                    // 2. Appearance Custom Colors
+                    if (s.appearance) {
+                        const app = s.appearance;
+                        if (app.primaryColor) {
+                            document.documentElement.style.setProperty('--primary', app.primaryColor);
+                            document.documentElement.style.setProperty('--primary-dark', app.primaryColor);
+                            document.documentElement.style.setProperty('--primary-light', app.primaryColor + 'cc');
+                        }
+                        if (app.secondaryColor) {
+                            document.documentElement.style.setProperty('--secondary', app.secondaryColor);
+                            document.documentElement.style.setProperty('--secondary-hover', app.secondaryColor + 'd9');
+                        }
+                        if (app.accentColor) {
+                            document.documentElement.style.setProperty('--accent', app.accentColor);
+                            document.documentElement.style.setProperty('--accent-dark', app.accentColor + 'd9');
+                        }
+                    }
+
+                    // 3. Site Names & Logos
+                    if (s.site) {
+                        const logoText = s.site.logoText || 'Atlas';
+                        const logoSpan = s.site.logoSpan || 'Su Depoları';
+                        const logoType = s.site.logoType || 'text';
+                        const logoImg = s.site.logoImg || '';
+                        
+                        const logoHTML = logoType === 'image' && logoImg 
+                            ? `<img src="${logoImg}" alt="${s.site.name || 'Logo'}" class="site-logo-img">`
+                            : `${logoText} <span>${logoSpan}</span>`;
+
+                        const logoLink = document.querySelector('.logo a');
+                        if (logoLink) logoLink.innerHTML = logoHTML;
+
+                        const footerLogoLink = document.querySelector('.footer-logo a');
+                        if (footerLogoLink) footerLogoLink.innerHTML = logoHTML;
+
+                        const footerCopy = document.getElementById('footer-copy');
+                        if (footerCopy) {
+                            footerCopy.innerHTML = `&copy; ${new Date().getFullYear()} ${s.site.name || 'Atlas Su Depoları'}. Tüm Hakları Saklıdır.`;
+                        }
+
+                        // Global Font Family Load
+                        if (s.site.fontFamily) {
+                            let dynamicFontStyle = document.getElementById('dynamic-font-style');
+                            if (!dynamicFontStyle) {
+                                dynamicFontStyle = document.createElement('style');
+                                dynamicFontStyle.id = 'dynamic-font-style';
+                                document.head.appendChild(dynamicFontStyle);
+                            }
+                            dynamicFontStyle.innerHTML = `
+                                body, h1, h2, h3, h4, h5, h6, .logo a, .btn {
+                                    font-family: ${s.site.fontFamily} !important;
+                                }
+                            `;
+                        }
+
+                        // Footer Credits Load
+                        const footerDesignedVal = s.site.footerDesigned || 'Designed by Antigravity AI';
+                        const footerDesignedEl = document.getElementById('footer-designed');
+                        if (footerDesignedEl) {
+                            footerDesignedEl.innerHTML = footerDesignedVal;
+                        }
+                    }
+
+                    // 4. Custom Menu Items
+                    if (s.menu && s.menu.length > 0) {
+                        const navLinks = document.querySelector('.nav-links');
+                        if (navLinks) {
+                            navLinks.innerHTML = s.menu.map(item => `<li><a href="${item.href}">${item.label}</a></li>`).join('');
+                        }
+                        const footerLinks = document.querySelector('.footer-links');
+                        if (footerLinks) {
+                            footerLinks.innerHTML = s.menu.map(item => `<a href="${item.href}">${item.label}</a>`).join('');
+                        }
+                    }
+
+                    // 5. Contact Information
+                    if (s.contact) {
+                        const c = s.contact;
+                        const addr = document.getElementById('contact-address');
+                        if (addr && c.address) addr.textContent = c.address;
+
+                        const phone = document.getElementById('contact-phone');
+                        if (phone && c.phone) {
+                            phone.textContent = c.phone;
+                            const phoneParent = phone.closest('a');
+                            if (phoneParent) phoneParent.href = `tel:${c.phone.replace(/[^0-9+]/g, '')}`;
+                        }
+
+                        const email = document.getElementById('contact-email');
+                        if (email && c.email) {
+                            email.textContent = c.email;
+                            const emailParent = email.closest('a');
+                            if (emailParent) emailParent.href = `mailto:${c.email}`;
+                        }
+
+                        const hours = document.getElementById('contact-hours');
+                        if (hours && c.workingHours) hours.textContent = c.workingHours;
+
+
+                    }
+
+                    // 6. Social Media Links
+                    if (s.social) {
+                        const ig = document.getElementById('contact-ig');
+                        if (ig && s.social.instagram) ig.href = s.social.instagram;
+                        const ln = document.getElementById('contact-ln');
+                        if (ln && s.social.linkedin) ln.href = s.social.linkedin;
+                        const yt = document.getElementById('contact-yt');
+                        if (yt && s.social.youtube) yt.href = s.social.youtube;
+                    }
+
+                    // 7. WhatsApp Live Chat Settings
+                    if (s.whatsapp) {
+                        const wa = s.whatsapp;
+                        const waUrl = `https://wa.me/${wa.number}?text=${encodeURIComponent(wa.message)}`;
+
+                        const waFloat = document.getElementById('wa-float-btn');
+                        if (waFloat && wa.number) waFloat.href = waUrl;
+
+                        const waChat = document.getElementById('wa-chat-link');
+                        if (waChat && wa.number) waChat.href = waUrl;
+
+                        const waName = document.querySelector('.wa-name');
+                        if (waName && wa.agentName) waName.textContent = wa.agentName;
+                    }
+
+                    // 7.5. Dynamic Form Fields Loader
+                    if (s.form && s.form.fields) {
+                        const formEl = document.getElementById('contact-form-el');
+                        if (formEl) {
+                            let formHTML = '';
+                            s.form.fields.forEach((field, fIdx) => {
+                                const reqAttr = field.required ? 'required' : '';
+                                formHTML += `<div class="form-group">`;
+                                formHTML += `<label for="form-field-${fIdx}">${field.label}</label>`;
+                                if (field.type === 'select') {
+                                    formHTML += `
+                                        <select id="form-field-${fIdx}" name="field_${fIdx}" ${reqAttr}>
+                                            ${(field.options || []).map(opt => `<option value="${opt.value}">${opt.label}</option>`).join('')}
+                                        </select>
+                                    `;
+                                } else if (field.type === 'textarea') {
+                                    formHTML += `
+                                        <textarea id="form-field-${fIdx}" name="field_${fIdx}" rows="4" placeholder="${field.placeholder || ''}" ${reqAttr}></textarea>
+                                    `;
+                                } else {
+                                    formHTML += `
+                                        <input type="${field.type || 'text'}" id="form-field-${fIdx}" name="field_${fIdx}" placeholder="${field.placeholder || ''}" ${reqAttr}>
+                                    `;
+                                }
+                                formHTML += `</div>`;
+                            });
+                            const btnText = s.form.submitBtnText || 'Teklif Talebi Gönder';
+                            formHTML += `<button type="submit" class="btn btn-primary" id="form-submit-btn">${btnText}</button>`;
+                            formEl.innerHTML = formHTML;
+                        }
+                    }
+                }
+
+                // 8. Load Saved Sections first (includes custom modules added via admin)
+                if (db.sections && db.sections.length > 0) {
+                    const main = document.querySelector('main');
+                    if (main) {
+                        // Filter out map section if present in database (for backwards compatibility with old saves)
+                        const activeSections = db.sections.filter(sec => sec.id !== 'map-section' && !(sec.cls || '').includes('map-section'));
+                        main.innerHTML = activeSections.map(sec => {
+                            const styleAttr = [
+                                sec.bg ? `background-color:${sec.bg}` : '',
+                                sec.bgImg ? `background-image:${sec.bgImg}` : '',
+                                // Preserve padding for custom modules
+                                sec.id && sec.id.startsWith('mod-') ? 'padding:5rem 0' : ''
+                            ].filter(Boolean).join(';');
+                            const cls = sec.cls || '';
+                            return `<section id="${sec.id}" class="${cls}" style="${styleAttr}">${sanitizeHTML(sec.html)}</section>`;
+                        }).join('');
+                    }
+                }
+
+                // 9. Load Standard Content (element IDs)
+                const content = db.content || {};
+                Object.keys(content).forEach(id => {
+                    if (id === 'footer-designed') return;
+                    const el = document.getElementById(id);
+                    if (el) {
+                        if (el.tagName === 'IMG') {
+                            el.src = content[id];
+                        } else {
+                            el.innerHTML = sanitizeHTML(content[id]);
+                        }
+                    }
+                });
+
+                // 10. Load Dynamic Products/Services
+                if (db.services && db.services.length > 0) {
+                    const grid = document.querySelector('.services-grid');
+                    if (grid) {
+                        grid.innerHTML = db.services.map((s, index) => `
+                            <div class="service-card reveal">
+                                <div class="service-img">
+                                    <img src="${s.img}" alt="${s.title}" id="dyn-img-${index}">
+                                </div>
+                                <div class="service-info">
+                                    <h3 id="dyn-title-${index}">${s.title}</h3>
+                                    <p id="dyn-desc-${index}">${s.desc}</p>
+                                    <a href="#contact" class="service-link">Teklif Al ➔</a>
+                                </div>
+                            </div>
+                        `).join('');
+                    }
+
+                    // 11. Load Dynamic Why Choose Us Cards
+                    if (db.whyCards && db.whyCards.length > 0) {
+                        const grid = document.querySelector('.why-grid');
+                        if (grid) {
+                            grid.innerHTML = db.whyCards.map((w, index) => `
+                            <div class="why-card reveal">
+                                <div class="why-icon" id="dyn-wicon-${index}">${w.icon}</div>
+                                <h3 id="dyn-wtitle-${index}">${w.title}</h3>
+                                <p id="dyn-wdesc-${index}">${w.desc}</p>
+                            </div>
+                        `).join('');
+                        }
+                    }
+
+                    if (window.initRevealOnScroll) {
+                        window.initRevealOnScroll();
+                    }
+
+                    // --- IN-FRAME VISUAL EDITOR FOR ATLAS CMS ---
+                    const isEditMode = new URLSearchParams(location.search).get('edit') === 'true';
+                    if (isEditMode) {
+                        // 1. Inject Styles
+                        const style = document.createElement('style');
+                        style.innerHTML = `
+                        [contenteditable="true"] {
+                            outline: 2px dashed #3b82f6 !important;
+                            outline-offset: 4px;
+                            cursor: text !important;
+                        }
+                        [contenteditable="true"]:focus {
+                            background-color: rgba(59, 130, 246, 0.08) !important;
+                        }
+                        .reveal {
+                            opacity: 1 !important;
+                            transform: none !important;
+                            transition: none !important;
+                        }
+                        .admin-sec-controls {
+                            position: absolute;
+                            top: 10px; right: 10px;
+                            background: #1e293b;
+                            border: 1px solid #334155;
+                            border-radius: 6px;
+                            padding: 6px 10px;
+                            display: flex;
+                            gap: 6px;
+                            z-index: 10000;
+                            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.3);
+                        }
+                        .admin-sec-btn {
+                            background: #3b82f6;
+                            color: white;
+                            border: none;
+                            padding: 4px 8px;
+                            font-size: 11px;
+                            font-weight: 600;
+                            cursor: pointer;
+                            border-radius: 4px;
+                            transition: 0.2s;
+                        }
+                        .admin-sec-btn:hover { background: #2563eb; }
+                        .admin-sec-btn.danger { background: #ef4444; }
+                        .admin-sec-btn.danger:hover { background: #dc2626; }
+                        
+                        .admin-delete-service {
+                            position: absolute;
+                            top: 10px; right: 10px;
+                            background: #ef4444;
+                            color: white;
+                            border: none;
+                            border-radius: 50%;
+                            width: 26px; height: 26px;
+                            font-size: 16px;
+                            cursor: pointer;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            z-index: 99;
+                        }
+
+                        #typography-toolbar button:hover {
+                            background: rgba(255, 255, 255, 0.15) !important;
+                        }
+                    `;
+                        document.head.appendChild(style);
+
+                        // Color conversion helper
+                        const rgbToHex = (rgb) => {
+                            if (!rgb) return '#000000';
+                            if (rgb.startsWith('#')) return rgb;
+                            const matches = rgb.match(/^rgb\s*\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*\)$/i);
+                            if (matches) {
+                                return "#" + ("0" + parseInt(matches[1],10).toString(16)).slice(-2) +
+                                             ("0" + parseInt(matches[2],10).toString(16)).slice(-2) +
+                                             ("0" + parseInt(matches[3],10).toString(16)).slice(-2);
+                            }
+                            const rgbaMatches = rgb.match(/^rgba\s*\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*,\s*([\d.]+)\s*\)$/i);
+                            if (rgbaMatches) {
+                                return "#" + ("0" + parseInt(rgbaMatches[1],10).toString(16)).slice(-2) +
+                                             ("0" + parseInt(rgbaMatches[2],10).toString(16)).slice(-2) +
+                                             ("0" + parseInt(rgbaMatches[3],10).toString(16)).slice(-2);
+                            }
+                            return rgb;
+                        };
+
+                        // --- TYPOGRAPHY FLOATING TOOLBAR ---
+                        const toolbarDiv = document.createElement('div');
+                        toolbarDiv.id = 'typography-toolbar';
+                        toolbarDiv.style.cssText = `
+                            position: absolute;
+                            display: none;
+                            z-index: 100000;
+                            background: #0f172a;
+                            border: 1px solid #334155;
+                            border-radius: 8px;
+                            padding: 6px 10px;
+                            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -2px rgba(0, 0, 0, 0.5);
+                            gap: 8px;
+                            align-items: center;
+                            color: white;
+                            font-family: system-ui, -apple-system, sans-serif;
+                            font-size: 13px;
+                            user-select: none;
+                        `;
+                        toolbarDiv.innerHTML = `
+                            <select id="tt-font" style="background:#1e293b; color:white; border:1px solid #475569; border-radius:4px; padding:4px 6px; font-size:12px; cursor:pointer;">
+                                <option value="">Yazı Tipi</option>
+                                <option value="inherit">Varsayılan</option>
+                                <option value="'Outfit', sans-serif">Outfit</option>
+                                <option value="'Inter', sans-serif">Inter</option>
+                                <option value="'Poppins', sans-serif">Poppins</option>
+                                <option value="'Playfair Display', serif">Playfair</option>
+                                <option value="'Montserrat', sans-serif">Montserrat</option>
+                                <option value="Arial, sans-serif">Arial</option>
+                            </select>
+                            <select id="tt-size" style="background:#1e293b; color:white; border:1px solid #475569; border-radius:4px; padding:4px 6px; font-size:12px; cursor:pointer; width:70px;">
+                                <option value="">Boyut</option>
+                                <option value="12px">12px</option>
+                                <option value="14px">14px</option>
+                                <option value="16px">16px</option>
+                                <option value="18px">18px</option>
+                                <option value="20px">20px</option>
+                                <option value="24px">24px</option>
+                                <option value="28px">28px</option>
+                                <option value="32px">32px</option>
+                                <option value="36px">36px</option>
+                                <option value="40px">40px</option>
+                                <option value="48px">48px</option>
+                                <option value="60px">60px</option>
+                            </select>
+                            <div style="display:flex; align-items:center; gap:4px;">
+                                <span style="font-size:11px; color:#94a3b8;">Renk:</span>
+                                <input type="color" id="tt-color" style="border:none; width:26px; height:22px; padding:0; background:none; cursor:pointer;">
+                            </div>
+                            <div style="width:1px; height:18px; background:#334155;"></div>
+                            <button id="tt-bold" title="Kalın (Bold)" style="background:none; border:none; color:white; cursor:pointer; font-weight:bold; width:24px; height:24px; display:flex; align-items:center; justify-content:center; border-radius:4px; transition:0.2s;">B</button>
+                            <button id="tt-italic" title="İtalik (Italic)" style="background:none; border:none; color:white; cursor:pointer; font-style:italic; font-family:serif; font-size:14px; width:24px; height:24px; display:flex; align-items:center; justify-content:center; border-radius:4px; transition:0.2s;">I</button>
+                            <button id="tt-underline" title="Altı Çizili (Underline)" style="background:none; border:none; color:white; cursor:pointer; text-decoration:underline; width:24px; height:24px; display:flex; align-items:center; justify-content:center; border-radius:4px; transition:0.2s;">U</button>
+                            <div style="width:1px; height:18px; background:#334155;"></div>
+                            <button id="tt-align-left" title="Sola Hizala" style="background:none; border:none; color:white; cursor:pointer; width:24px; height:24px; display:flex; align-items:center; justify-content:center; border-radius:4px; transition:0.2s;">⬅</button>
+                            <button id="tt-align-center" title="Ortala" style="background:none; border:none; color:white; cursor:pointer; width:24px; height:24px; display:flex; align-items:center; justify-content:center; border-radius:4px; transition:0.2s;">↔</button>
+                            <button id="tt-align-right" title="Sağa Hizala" style="background:none; border:none; color:white; cursor:pointer; width:24px; height:24px; display:flex; align-items:center; justify-content:center; border-radius:4px; transition:0.2s;">➡</button>
+                        `;
+                        document.body.appendChild(toolbarDiv);
+
+                        let activeTextElement = null;
+
+                        const showTypographyToolbar = (el) => {
+                            activeTextElement = el;
+                            const toolbar = document.getElementById('typography-toolbar');
+                            if (!toolbar) return;
+
+                            const computedStyle = window.getComputedStyle(el);
+                            
+                            // Font Family
+                            const currentFont = el.style.fontFamily || computedStyle.fontFamily;
+                            const fontSelect = document.getElementById('tt-font');
+                            fontSelect.value = '';
+                            for (let option of fontSelect.options) {
+                                if (option.value && currentFont.toLowerCase().includes(option.value.replace(/['"]/g, '').toLowerCase())) {
+                                    fontSelect.value = option.value;
+                                    break;
+                                }
+                            }
+
+                            // Font Size
+                            const currentSize = el.style.fontSize || computedStyle.fontSize;
+                            const sizeSelect = document.getElementById('tt-size');
+                            sizeSelect.value = '';
+                            for (let option of sizeSelect.options) {
+                                if (option.value === currentSize) {
+                                    sizeSelect.value = currentSize;
+                                    break;
+                                }
+                            }
+
+                            // Color
+                            const currentColor = el.style.color || computedStyle.color;
+                            document.getElementById('tt-color').value = rgbToHex(currentColor);
+
+                            // Alignments
+                            const currentAlign = el.style.textAlign || computedStyle.textAlign;
+                            document.getElementById('tt-align-left').style.background = (currentAlign === 'left' || currentAlign === 'start') ? '#334155' : 'none';
+                            document.getElementById('tt-align-center').style.background = currentAlign === 'center' ? '#334155' : 'none';
+                            document.getElementById('tt-align-right').style.background = (currentAlign === 'right' || currentAlign === 'end') ? '#334155' : 'none';
+
+                            // Bold, Italic, Underline
+                            const currentWeight = el.style.fontWeight || computedStyle.fontWeight;
+                            const isBold = currentWeight === 'bold' || parseInt(currentWeight) >= 700;
+                            document.getElementById('tt-bold').style.background = isBold ? '#334155' : 'none';
+
+                            const currentStyle = el.style.fontStyle || computedStyle.fontStyle;
+                            const isItalic = currentStyle === 'italic';
+                            document.getElementById('tt-italic').style.background = isItalic ? '#334155' : 'none';
+
+                            const currentDeco = el.style.textDecoration || el.style.textDecorationLine || computedStyle.textDecoration;
+                            const isUnderline = currentDeco.includes('underline');
+                            document.getElementById('tt-underline').style.background = isUnderline ? '#334155' : 'none';
+
+                            // Position toolbar
+                            const rect = el.getBoundingClientRect();
+                            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+                            const scrollLeft = window.pageXOffset || document.documentElement.scrollLeft;
+                            
+                            toolbar.style.display = 'flex';
+                            
+                            let top = rect.top + scrollTop - toolbar.offsetHeight - 12;
+                            if (rect.top < toolbar.offsetHeight + 15) {
+                                top = rect.bottom + scrollTop + 8;
+                            }
+                            
+                            let left = rect.left + scrollLeft + (rect.width - toolbar.offsetWidth) / 2;
+                            left = Math.max(10, Math.min(left, window.innerWidth - toolbar.offsetWidth - 10));
+
+                            toolbar.style.top = top + 'px';
+                            toolbar.style.left = left + 'px';
+                        };
+
+                        const hideTypographyToolbar = () => {
+                            const toolbar = document.getElementById('typography-toolbar');
+                            if (toolbar) {
+                                toolbar.style.display = 'none';
+                            }
+                            activeTextElement = null;
+                        };
+
+                        // Bind to focus, click or selection on editables
+                        document.body.addEventListener('click', (e) => {
+                            const target = e.target;
+                            const editable = target.closest('[contenteditable="true"]');
+                            if (editable) {
+                                if (editable.closest('#typography-toolbar') || target.tagName === 'A' || target.closest('a') || target.tagName === 'BUTTON') {
+                                    return;
+                                }
+                                showTypographyToolbar(editable);
+                            } else {
+                                if (!target.closest('#typography-toolbar')) {
+                                    hideTypographyToolbar();
+                                }
+                            }
+                        });
+
+                        // Toolbar actions
+                        setTimeout(() => {
+                            const fontSelect = document.getElementById('tt-font');
+                            const sizeSelect = document.getElementById('tt-size');
+                            const colorInput = document.getElementById('tt-color');
+                            const boldBtn = document.getElementById('tt-bold');
+                            const italicBtn = document.getElementById('tt-italic');
+                            const underlineBtn = document.getElementById('tt-underline');
+                            const alignLeftBtn = document.getElementById('tt-align-left');
+                            const alignCenterBtn = document.getElementById('tt-align-center');
+                            const alignRightBtn = document.getElementById('tt-align-right');
+                            const toolbar = document.getElementById('typography-toolbar');
+
+                            if (toolbar) {
+                                toolbar.addEventListener('click', (ev) => ev.stopPropagation());
+                            }
+
+                            fontSelect.addEventListener('change', () => {
+                                if (activeTextElement) activeTextElement.style.fontFamily = fontSelect.value;
+                            });
+
+                            sizeSelect.addEventListener('change', () => {
+                                if (activeTextElement) {
+                                    activeTextElement.style.fontSize = sizeSelect.value;
+                                    showTypographyToolbar(activeTextElement);
+                                }
+                            });
+
+                            colorInput.addEventListener('input', () => {
+                                if (activeTextElement) activeTextElement.style.color = colorInput.value;
+                            });
+
+                            boldBtn.addEventListener('click', () => {
+                                if (activeTextElement) {
+                                    const currentWeight = activeTextElement.style.fontWeight;
+                                    if (currentWeight === 'bold' || currentWeight === '700') {
+                                        activeTextElement.style.fontWeight = 'normal';
+                                        boldBtn.style.background = 'none';
+                                    } else {
+                                        activeTextElement.style.fontWeight = 'bold';
+                                        boldBtn.style.background = '#334155';
+                                    }
+                                }
+                            });
+
+                            italicBtn.addEventListener('click', () => {
+                                if (activeTextElement) {
+                                    const currentStyle = activeTextElement.style.fontStyle;
+                                    if (currentStyle === 'italic') {
+                                        activeTextElement.style.fontStyle = 'normal';
+                                        italicBtn.style.background = 'none';
+                                    } else {
+                                        activeTextElement.style.fontStyle = 'italic';
+                                        italicBtn.style.background = '#334155';
+                                    }
+                                }
+                            });
+
+                            underlineBtn.addEventListener('click', () => {
+                                if (activeTextElement) {
+                                    const currentDeco = activeTextElement.style.textDecoration || '';
+                                    if (currentDeco.includes('underline')) {
+                                        activeTextElement.style.textDecoration = 'none';
+                                        underlineBtn.style.background = 'none';
+                                    } else {
+                                        activeTextElement.style.textDecoration = 'underline';
+                                        underlineBtn.style.background = '#334155';
+                                    }
+                                }
+                            });
+
+                            alignLeftBtn.addEventListener('click', () => {
+                                if (activeTextElement) {
+                                    activeTextElement.style.textAlign = 'left';
+                                    alignLeftBtn.style.background = '#334155';
+                                    alignCenterBtn.style.background = 'none';
+                                    alignRightBtn.style.background = 'none';
+                                }
+                            });
+
+                            alignCenterBtn.addEventListener('click', () => {
+                                if (activeTextElement) {
+                                    activeTextElement.style.textAlign = 'center';
+                                    alignLeftBtn.style.background = 'none';
+                                    alignCenterBtn.style.background = '#334155';
+                                    alignRightBtn.style.background = 'none';
+                                }
+                            });
+
+                            alignRightBtn.addEventListener('click', () => {
+                                if (activeTextElement) {
+                                    activeTextElement.style.textAlign = 'right';
+                                    alignLeftBtn.style.background = 'none';
+                                    alignCenterBtn.style.background = 'none';
+                                    alignRightBtn.style.background = '#334155';
+                                }
+                            });
+                        }, 600);
+
+                        // Disable standard links navigation in edit mode and handle button/link customization clicks
+                        document.body.addEventListener('click', (e) => {
+                            const link = e.target.closest('a, button');
+                            if (link) {
+                                // Skip admin buttons
+                                if (link.classList.contains('admin-sec-btn') || link.classList.contains('admin-delete-service') || link.closest('.admin-sec-controls')) {
+                                    return;
+                                }
+                                e.preventDefault();
+                                e.stopPropagation();
+
+                                if (!link.id) {
+                                    link.id = 'btn-' + Date.now() + '-' + Math.floor(Math.random()*1000);
+                                }
+
+                                const computed = window.getComputedStyle(link);
+                                const bgColor = link.style.backgroundColor || computed.backgroundColor;
+                                const textColor = link.style.color || computed.color;
+                                const fontSize = link.style.fontSize || computed.fontSize;
+                                const borderRadius = link.style.borderRadius || computed.borderRadius;
+                                const href = link.getAttribute('href') || '';
+
+                                window.parent.postMessage({
+                                    type: 'OPEN_BUTTON_MODAL',
+                                    targetId: link.id,
+                                    text: link.innerHTML,
+                                    href: href,
+                                    bgColor: rgbToHex(bgColor),
+                                    textColor: rgbToHex(textColor),
+                                    fontSize: fontSize,
+                                    borderRadius: borderRadius
+                                }, '*');
+                            }
+                        });
+
+                        // Drag & Drop variables
+                        let dragSrcEl = null;
+
+                        const handleDragStart = (e) => {
+                            const handle = e.target.closest('.admin-sec-drag-handle') || e.target.closest('.admin-sec-controls');
+                            if (!handle) {
+                                e.preventDefault();
+                                return;
+                            }
+                            dragSrcEl = e.currentTarget;
+                            e.dataTransfer.effectAllowed = 'move';
+                            e.currentTarget.style.opacity = '0.4';
+                        };
+
+                        const handleDragOver = (e) => {
+                            if (e.preventDefault) {
+                                e.preventDefault();
+                            }
+                            e.dataTransfer.dropEffect = 'move';
+                            return false;
+                        };
+
+                        const handleDragEnter = (e) => {
+                            const targetSec = e.currentTarget;
+                            if (targetSec && targetSec !== dragSrcEl && targetSec.parentNode === document.querySelector('main')) {
+                                targetSec.classList.add('drag-over');
+                            }
+                        };
+
+                        const handleDragLeave = (e) => {
+                            const targetSec = e.currentTarget;
+                            if (targetSec) {
+                                targetSec.classList.remove('drag-over');
+                            }
+                        };
+
+                        const handleDrop = (e) => {
+                            e.stopPropagation();
+                            e.preventDefault();
+                            const targetSec = e.currentTarget;
+                            const main = document.querySelector('main');
+                            if (dragSrcEl && targetSec && targetSec !== dragSrcEl && targetSec.parentNode === main) {
+                                const rect = targetSec.getBoundingClientRect();
+                                const next = (e.clientY - rect.top) / (rect.bottom - rect.top) > 0.5;
+                                main.insertBefore(dragSrcEl, next ? targetSec.nextSibling : targetSec);
+                            }
+                            return false;
+                        };
+
+                        const handleDragEnd = (e) => {
+                            const sections = document.querySelectorAll('main > section');
+                            sections.forEach(sec => {
+                                sec.style.opacity = '1';
+                                sec.classList.remove('drag-over');
+                            });
+                        };
+
+                        // 2. Set up editable elements
+                        const initEditable = () => {
+                            // All text and headings, except navigation links and structural divs
+                            const tags = 'h1, h2, h3, h4, h5, h6, p, span, a.btn, li';
+                            const elList = document.querySelectorAll(tags);
+                            elList.forEach(el => {
+                                if (!el.closest('.admin-sec-controls') && !el.closest('#navbar') && !el.closest('form')) {
+                                    el.setAttribute('contenteditable', 'true');
+                                }
+                            });
+
+                            // Double click on logo text opens logo editor settings panel
+                            const logoText = document.querySelector('.logo a');
+                            if (logoText) {
+                                const logoSpan = logoText.querySelector('span');
+                                if (logoSpan) logoSpan.setAttribute('contenteditable', 'true');
+                                
+                                logoText.setAttribute('title', 'Çift tıklayarak logoyu ayarlayın');
+                                logoText.ondblclick = (e) => {
+                                    e.preventDefault();
+                                    e.stopPropagation();
+                                    window.parent.postMessage({ type: 'OPEN_LOGO_EDITOR' }, '*');
+                                };
+                            }
+
+                            const footerLogoLink = document.querySelector('.footer-logo a');
+                            if (footerLogoLink) {
+                                footerLogoLink.setAttribute('title', 'Çift tıklayarak logoyu ayarlayın');
+                                footerLogoLink.ondblclick = (e) => {
+                                    e.preventDefault();
+                                    e.stopPropagation();
+                                    window.parent.postMessage({ type: 'OPEN_LOGO_EDITOR' }, '*');
+                                };
+                            }
+
+                            const badgeNum = document.getElementById('hero-exp-num');
+                            if (badgeNum) badgeNum.setAttribute('contenteditable', 'true');
+                            const badgeTxt = document.getElementById('hero-exp-txt');
+                            if (badgeTxt) badgeTxt.setAttribute('contenteditable', 'true');
+                            const aboutBadgeNum = document.getElementById('about-badge-num');
+                            if (aboutBadgeNum) aboutBadgeNum.setAttribute('contenteditable', 'true');
+                            const aboutBadgeTxt = document.getElementById('about-badge-txt');
+                            if (aboutBadgeTxt) aboutBadgeTxt.setAttribute('contenteditable', 'true');
+
+                            // Set up image clicks
+                            const images = document.querySelectorAll('img');
+                            images.forEach(img => {
+                                if (!img.classList.contains('wa-avatar')) {
+                                    img.style.outline = '2px dashed #a855f7';
+                                    img.style.outlineOffset = '2px';
+                                    img.style.cursor = 'pointer';
+
+                                    img.onclick = (e) => {
+                                        e.preventDefault();
+                                        e.stopPropagation();
+                                        if (img.closest('.logo') || img.closest('.footer-logo')) {
+                                            window.parent.postMessage({ type: 'OPEN_LOGO_EDITOR' }, '*');
+                                        } else {
+                                            window.parent.postMessage({ type: 'OPEN_MEDIA_PICKER', targetId: img.id || '' }, '*');
+                                        }
+                                    };
+                                }
+                            });
+
+
+
+                            // Set up sections control buttons & drag and drop
+                            const main = document.querySelector('main');
+                            const sections = document.querySelectorAll('main > section');
+                            sections.forEach(sec => {
+                                if (sec.id && !sec.querySelector('.admin-sec-controls')) {
+                                    const ctrl = document.createElement('div');
+                                    ctrl.className = 'admin-sec-controls';
+                                    ctrl.style.cursor = 'move';
+                                    ctrl.innerHTML = `
+                                    <span class="admin-sec-drag-handle" style="color:white; font-size:14px; margin-right:8px; cursor:move;">☰</span>
+                                    <span style="color:white; font-size:10px; align-self:center; margin-right:5px;">Seksiyon: ${sec.id}</span>
+                                    <button class="admin-sec-btn" onclick="moveSection('${sec.id}', 'up')">▲</button>
+                                    <button class="admin-sec-btn" onclick="moveSection('${sec.id}', 'down')">▼</button>
+                                    <button class="admin-sec-btn" onclick="editSection('${sec.id}')">⚙️ Ayarlar</button>
+                                    <button class="admin-sec-btn danger" onclick="deleteSection('${sec.id}')">🗑️ Sil</button>
+                                `;
+                                    sec.style.position = 'relative';
+                                    sec.appendChild(ctrl);
+                                }
+
+                                // Bind drag events
+                                sec.setAttribute('draggable', 'true');
+                                sec.addEventListener('dragstart', handleDragStart);
+                                sec.addEventListener('dragover', handleDragOver);
+                                sec.addEventListener('dragenter', handleDragEnter);
+                                sec.addEventListener('dragleave', handleDragLeave);
+                                sec.addEventListener('drop', handleDrop);
+                                sec.addEventListener('dragend', handleDragEnd);
+                            });
+
+                            // Set up delete service cards buttons
+                            const cards = document.querySelectorAll('.services-grid .service-card');
+                            cards.forEach((card, idx) => {
+                                if (!card.querySelector('.admin-delete-service')) {
+                                    const delBtn = document.createElement('button');
+                                    delBtn.className = 'admin-delete-service';
+                                    delBtn.innerHTML = '&times;';
+                                    delBtn.onclick = (e) => {
+                                        e.preventDefault(); e.stopPropagation();
+                                        if (confirm('Bu ürünü silmek istediğinize emin misiniz?')) {
+                                            card.remove();
+                                        }
+                                    };
+                                    card.style.position = 'relative';
+                                    card.appendChild(delBtn);
+                                }
+                            });
+                        };
+
+                        // Run initial editable tags mapping
+                        setTimeout(initEditable, 300);
+
+                        // Global window helpers for section movement
+                        window.moveSection = (id, direction) => {
+                            const sec = document.getElementById(id);
+                            if (!sec) return;
+                            if (direction === 'up') {
+                                const prev = sec.previousElementSibling;
+                                if (prev && prev.tagName === 'SECTION') {
+                                    sec.parentNode.insertBefore(sec, prev);
+                                }
+                            } else {
+                                const next = sec.nextElementSibling;
+                                if (next && next.tagName === 'SECTION') {
+                                    sec.parentNode.insertBefore(next, sec);
+                                }
+                            }
+                        };
+
+                        window.editSection = (id) => {
+                            const sec = document.getElementById(id);
+                            if (!sec) return;
+                            const computedStyle = window.getComputedStyle(sec);
+                            const bgColor = sec.style.backgroundColor || computedStyle.backgroundColor;
+                            const bgImage = sec.style.backgroundImage || computedStyle.backgroundImage;
+                            
+                            let bgUrl = '';
+                            if (bgImage && bgImage !== 'none') {
+                                const match = bgImage.match(/^url\(['"]?([^'"]+)['"]?\)$/);
+                                if (match) bgUrl = match[1];
+                            }
+
+                            window.parent.postMessage({
+                                type: 'OPEN_SECTION_MODAL',
+                                targetId: id,
+                                bgColor: rgbToHex(bgColor),
+                                bgImage: bgUrl
+                            }, '*');
+                        };
+
+                        window.deleteSection = (id) => {
+                            if (confirm(`Bu bölümü (${id}) tamamen silmek istediğinize emin misiniz?`)) {
+                                const sec = document.getElementById(id);
+                                if (sec) sec.remove();
+                            }
+                        };
+
+                        // Listen to postMessage commands from parent admin.html
+                        window.addEventListener('message', (e) => {
+                            const msg = e.data;
+                            if (!msg) return;
+
+                            if (msg.type === 'APPLY_IMAGE') {
+                                const img = document.getElementById(msg.targetId);
+                                if (img) {
+                                    img.src = msg.url;
+                                }
+                            } else if (msg.type === 'APPLY_BUTTON_SETTINGS') {
+                                const btn = document.getElementById(msg.targetId);
+                                if (btn) {
+                                    btn.innerHTML = msg.text;
+                                    if (msg.href) {
+                                        btn.setAttribute('href', msg.href);
+                                    } else {
+                                        btn.removeAttribute('href');
+                                    }
+                                    btn.style.backgroundColor = msg.bgColor;
+                                    btn.style.color = msg.textColor;
+                                    btn.style.fontSize = msg.fontSize;
+                                    btn.style.borderRadius = msg.borderRadius;
+                                }
+                            } else if (msg.type === 'DELETE_BUTTON') {
+                                const btn = document.getElementById(msg.targetId);
+                                if (btn) {
+                                    btn.remove();
+                                }
+                            } else if (msg.type === 'ADD_SIBLING_BUTTON') {
+                                const btn = document.getElementById(msg.targetId);
+                                if (btn) {
+                                    const clone = btn.cloneNode(true);
+                                    clone.id = 'btn-' + Date.now() + '-' + Math.floor(Math.random()*1000);
+                                    clone.innerHTML = 'Yeni Buton';
+                                    if (clone.tagName === 'A' && !clone.getAttribute('href')) {
+                                        clone.setAttribute('href', '#');
+                                    }
+                                    // Reset sibling margin styles slightly to separate them
+                                    clone.style.margin = '5px';
+                                    btn.parentNode.insertBefore(clone, btn.nextSibling);
+                                    initEditable();
+                                }
+                            } else if (msg.type === 'ADD_PRODUCT') {
+                                const grid = document.querySelector('.services-grid');
+                                if (grid) {
+                                    const newIdx = grid.querySelectorAll('.service-card').length;
+                                    const card = document.createElement('div');
+                                    card.className = 'service-card reveal';
+                                    card.style.position = 'relative';
+                                    card.innerHTML = `
+                                    <div class="service-img">
+                                        <img src="images/paslanmaz.png" alt="Yeni Ürün" id="dyn-img-${newIdx}">
+                                    </div>
+                                    <div class="service-info">
+                                        <h3 id="dyn-title-${newIdx}" contenteditable="true">Yeni Ürün Adı</h3>
+                                        <p id="dyn-desc-${newIdx}" contenteditable="true">Yeni ürün açıklaması buraya yazılacak.</p>
+                                        <a href="#contact" class="service-link">Teklif Al ➔</a>
+                                    </div>
+                                `;
+                                    grid.appendChild(card);
+                                    initEditable();
+                                }
+                            } else if (msg.type === 'ADD_MODULE') {
+                                const main = document.querySelector('main');
+                                if (main) {
+                                    const modId = 'mod-' + Date.now();
+                                    const sec = document.createElement('section');
+                                    sec.id = modId;
+                                    sec.style.padding = '5rem 0';
+                                    sec.style.backgroundColor = '#ffffff';
+                                    sec.innerHTML = msg.html;
+                                    main.appendChild(sec);
+                                    initEditable();
+                                    sec.scrollIntoView({ behavior: 'smooth' });
+                                }
+                            } else if (msg.type === 'APPLY_SECTION_SETTINGS') {
+                                const sec = document.getElementById(msg.targetId);
+                                if (sec) {
+                                    sec.style.backgroundColor = msg.bgColor;
+                                    if (msg.bgImage) {
+                                        sec.style.backgroundImage = `url('${msg.bgImage}')`;
+                                        sec.style.backgroundSize = 'cover';
+                                        sec.style.backgroundPosition = 'center';
+                                    } else {
+                                        sec.style.backgroundImage = 'none';
+                                    }
+                                }
+                            } else if (msg.type === 'MOVE_SECTION') {
+                                moveSection(msg.targetId, msg.direction);
+                            } else if (msg.type === 'REQUEST_SAVE') {
+                                const toRelative = (url) => {
+                                    if (!url) return url;
+                                    try {
+                                        const u = new URL(url);
+                                        return u.pathname;
+                                    } catch (e) { return url; }
+                                };
+
+                                const cleanAdminAttrs = (html) => {
+                                    return html
+                                        .replace(/\s?contenteditable="[^"]*"/g, '')
+                                        .replace(/\s?draggable="[^"]*"/g, '')
+                                        .replace(/\s?class="[^"]*drag-over[^"]*"/g, '')
+                                        .replace(/\s?style="outline:[^"]*"/g, '')
+                                        .replace(/\s?style="[^"]*outline:[^;"]*;?[^"]*"/g, (m) => {
+                                            return m.replace(/outline:[^;"]*;?\s*/g, '').replace(/\s?style="\s*"/, '');
+                                        })
+                                        .replace(/<div class="admin-sec-controls"[\s\S]*?<\/div>/g, '')
+                                        .replace(/<button class="admin-delete-service"[\s\S]*?<\/button>/g, '');
+                                };
+
+                                const updatedDB = { ...db };
+                                if (!updatedDB.content) updatedDB.content = {};
+
+                                // 1. Get standard element texts (except footer-designed)
+                                const allElements = document.querySelectorAll('[id]');
+                                allElements.forEach(el => {
+                                    const id = el.id;
+                                    if (id && !id.startsWith('dyn-') && !id.startsWith('admin-') && !id.startsWith('mod-') && id !== 'footer-designed') {
+                                        if (el.tagName === 'IMG') {
+                                            updatedDB.content[id] = toRelative(el.src);
+                                        } else {
+                                            updatedDB.content[id] = cleanAdminAttrs(el.innerHTML);
+                                        }
+                                    }
+                                });
+
+                                // Unify settings edits: Footer Designer Credit
+                                const footerDesignedEl = document.getElementById('footer-designed');
+                                if (footerDesignedEl) {
+                                    if (!updatedDB.settings) updatedDB.settings = {};
+                                    if (!updatedDB.settings.site) updatedDB.settings.site = {};
+                                    updatedDB.settings.site.footerDesigned = cleanAdminAttrs(footerDesignedEl.innerHTML);
+                                }
+
+                                // Unify settings edits: Text Logo (if active)
+                                const logoLink = document.querySelector('.logo a');
+                                if (logoLink && !logoLink.querySelector('img')) {
+                                    const span = logoLink.querySelector('span');
+                                    if (span) {
+                                        if (!updatedDB.settings) updatedDB.settings = {};
+                                        if (!updatedDB.settings.site) updatedDB.settings.site = {};
+                                        const fullText = logoLink.textContent || '';
+                                        const spanText = span.textContent || '';
+                                        const textBefore = fullText.replace(spanText, '').trim();
+                                        updatedDB.settings.site.logoText = textBefore;
+                                        updatedDB.settings.site.logoSpan = spanText;
+                                    }
+                                }
+
+                                // 2. Get services catalog cards
+                                const cards = document.querySelectorAll('.services-grid .service-card');
+                                updatedDB.services = Array.from(cards).map(card => {
+                                    const imgEl = card.querySelector('img');
+                                    const titleEl = card.querySelector('h3');
+                                    const descEl = card.querySelector('p');
+                                    return {
+                                        title: titleEl ? cleanAdminAttrs(titleEl.innerHTML) : 'Ürün Başlığı',
+                                        desc: descEl ? cleanAdminAttrs(descEl.innerHTML) : 'Ürün Açıklaması',
+                                        img: imgEl ? toRelative(imgEl.src) : ''
+                                    };
+                                });
+
+                                // 3. Get custom layout sections
+                                const sections = document.querySelectorAll('main > section');
+                                updatedDB.sections = Array.from(sections).map(sec => {
+                                    return {
+                                        id: sec.id,
+                                        html: cleanAdminAttrs(sec.innerHTML),
+                                        bg: sec.style.backgroundColor || '',
+                                        bgImg: sec.style.backgroundImage || '',
+                                        cls: sec.className || ''
+                                    };
+                                });
+
+                                window.parent.postMessage({ type: 'SAVE_DATA', data: updatedDB }, '*');
+                            }
+                        });
+                    }
+                }
+            }
+        });
+
+    </script>
+</head>
+
+<body>
+    <header>
+        <nav id="navbar">
+            <div class="container">
+                <div class="logo">
+                    <a href="#">Atlas <span>Su</span></a>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#hero">Anasayfa</a></li>
+                    <li><a href="#about">Hakkımızda</a></li>
+                    <li><a href="#services">Ürünlerimiz</a></li>
+                    <li><a href="#why">Neden Atlas?</a></li>
+                    <li><a href="#gallery">Projelerimiz</a></li>
+                    <li><a href="#faq">S.S.S.</a></li>
+                    <li><a href="#contact">İletişim</a></li>
+                </ul>
+                <div class="nav-cta">
+                    <a href="#contact" class="btn" id="nav-cta-btn">Ücretsiz Teklif Al</a>
+                </div>
+                <div class="menu-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="hero" class="hero-section">
+            <div class="container">
+                <div class="hero-content">
+                    <h1 id="hero-title">Endüstriyel Su Depolamada <br><span>Mühendislik Standartları</span></h1>
+                    <p id="hero-desc">Modüler su depolarından GRP kompozit sistemlerine, yangın söndürme depolarından
+                        yüksek sismik dayanımlı mekanik tesisat ve hidrofor gruplarına kadar hijyenik çözümler
+                        üretiyoruz.</p>
+                    <div class="hero-btns">
+                        <a href="#services" class="btn btn-primary" id="hero-btn-1">Ürünleri Keşfet</a>
+                        <a href="#contact" class="btn btn-secondary" id="hero-btn-2">Mühendisimizle Görüş</a>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="hero-badge">
+                        <div class="number" id="hero-exp-num">25+</div>
+                        <div class="text" id="hero-exp-txt">Yıllık Sektör<br>Deneyimi</div>
+                    </div>
+                    <div class="hero-img-container">
+                        <img src="images/hero.png" alt="Modüler Paslanmaz Su Deposu" id="img-hero">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="about-section">
+            <div class="container">
+                <div class="about-wrapper">
+                    <div class="about-img-container">
+                        <img src="images/about.png" alt="Mühendislik Su Depoları Kurulumu" id="img-about">
+                        <div class="about-experience-badge">
+                            <span id="about-badge-num">1200+</span>
+                            <p id="about-badge-txt">Tamamlanan Proje</p>
+                        </div>
+                    </div>
+                    <div class="about-text">
+                        <h2 id="about-title">Atlas Su Depoları & Mekanik</h2>
+                        <p id="about-desc1">Atlas Su Depoları, endüstriyel su depolama ve mekanik tesisat alanında
+                            çeyrek asırlık mühendislik birikimiyle faaliyet göstermektedir. Projelerimizi sıradan birer
+                            ticari depo kurulumu olarak değil, yüksek sismik yüklere ve çevresel etkilere dayanıklı
+                            birer mühendislik yapısı olarak tasarlıyoruz.</p>
+                        <p id="about-desc2">Kullandığımız tüm paslanmaz çelik, kompozit (GRP) ve galvaniz hammaddeler,
+                            uluslararası gıda tüzüklerine ve içme suyu hijyen standartlarına tam uyumlu ve
+                            sertifikalıdır. Sağlığınızı ve yatırımlarınızı en üst düzeyde koruyoruz.</p>
+                        <ul class="features">
+                            <li id="feat-1">Modüler & Kaynaksız Hızlı Cıvatalı Montaj</li>
+                            <li id="feat-2">Sertifikalı Gıda Tüzüğüne Tam Uygunluk</li>
+                            <li id="feat-3">Deprem ve Rüzgar Yükü Mukavemet Hesapları</li>
+                            <li id="feat-4">İleri Seviye EPDM Contalı Sızdırmazlık</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Products & Services Section -->
+        <section id="services" class="services-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 id="services-title">Ürün ve Hizmetlerimiz</h2>
+                    <p id="services-desc">İhtiyacınıza en uygun, uzun ömürlü, dayanıklı ve güvenilir su deposu
+                        sistemlerimiz.</p>
+                </div>
+                <div class="services-grid">
+                    <div class="service-card reveal">
+                        <div class="service-img">
+                            <img src="images/paslanmaz.png" alt="Paslanmaz Modüler Su Deposu" id="s1-img">
+                        </div>
+                        <div class="service-info">
+                            <h3 id="s1-t">Prizmatik Paslanmaz Su Deposu</h3>
+                            <p id="s1-d">304 veya 316 kalite paslanmaz çelik modüler panellerden üretilen, kaynak
+                                gerektirmeyen, son derece hijyenik ve korozyona dayanıklı cıvatalı su depoları.</p>
+                            <a href="#contact" class="service-link" id="s1-lnk">Teklif Al ➔</a>
+                        </div>
+                    </div>
+                    <div class="service-card reveal">
+                        <div class="service-img">
+                            <img src="images/grp.png" alt="GRP Modüler Su Deposu" id="s2-img">
+                        </div>
+                        <div class="service-info">
+                            <h3 id="s2-t">GRP Modüler Su Deposu</h3>
+                            <p id="s2-d">Yüksek sıcaklık ve basınç altında preslenen cam elyaf takviyeli kompozit
+                                panellerden oluşan, UV ışını geçirmeyen, yosun tutmaz dayanıklı modüler su depoları.</p>
+                            <a href="#contact" class="service-link" id="s2-lnk">Teklif Al ➔</a>
+                        </div>
+                    </div>
+                    <div class="service-card reveal">
+                        <div class="service-img">
+                            <img src="images/galvaniz.png" alt="Galvaniz Su Deposu" id="s3-img">
+                        </div>
+                        <div class="service-info">
+                            <h3 id="s3-t">Prizmatik Galvaniz Modüler Su Deposu</h3>
+                            <p id="s3-d">Korozyona karşı sıcak daldırma galvaniz kaplamalı çelik panellerden üretilen,
+                                özellikle yangın suyu ve sulama suyu için ekonomik ve dayanıklı çözümler.</p>
+                            <a href="#contact" class="service-link" id="s3-lnk">Teklif Al ➔</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Choose Us Section -->
+        <section id="why" class="why-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 id="why-title">Neden Atlas Su Depoları?</h2>
+                    <p id="why-desc">Sektörde fark yaratan mühendislik vizyonumuz ve kalite politikamız.</p>
+                </div>
+                <div class="why-grid">
+                    <div class="why-card reveal">
+                        <div class="why-icon" id="w1-i">🛠️</div>
+                        <h3 id="w1-t">İleri Mühendislik Standartları</h3>
+                        <p id="w1-d">Depolarımızın tamamı AWWA, EN ve AFAD sismik deprem yönetmeliklerine uygun olarak
+                            özel statik analiz yazılımları ile tasarlanır.</p>
+                    </div>
+                    <div class="why-card reveal">
+                        <div class="why-icon" id="w2-i">🛡️</div>
+                        <h3 id="w2-t">10 Yıl Korozyon Garantisi</h3>
+                        <p id="w2-d">Doğru periyodik bakım şartlarında, birinci sınıf paslanmaz çelik ve GRP
+                            depolarımıza korozyon ve sızdırmaya karşı 10 yıla varan garanti sunuyoruz.</p>
+                    </div>
+                    <div class="why-card reveal">
+                        <div class="why-icon" id="w3-i">⚡</div>
+                        <h3 id="w3-t">Kaynak Gerekli Olmayan Montaj</h3>
+                        <p id="w3-d">Parçalar halinde sevk edilen modüler paneller, dar geçiş noktalarından kolayca
+                            taşınarak yerinde kaynak yapmadan cıvatalarla sızdırmaz montajlanır.</p>
+                    </div>
+                    <div class="why-card reveal">
+                        <div class="why-icon" id="w4-i">📞</div>
+                        <h3 id="w4-t">7/24 Kesintisiz Teknik Servis</h3>
+                        <p id="w4-d">Kurulum sonrasında temizlik, yalıtım, yedek parça ve acil bakım ihtiyaçlarınızda
+                            uzman mühendis kadromuz ve mobil ekiplerimizle daima yanınızdayız.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects / Gallery Section -->
+        <section id="gallery" class="gallery-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 id="gallery-title">Referans Projelerimiz</h2>
+                    <p id="gallery-desc">Avsu Mekanik standartlarında başarıyla teslim ettiğimiz endüstriyel
+                        referanslarımızdan bazıları.</p>
+                </div>
+                <div class="gallery-grid">
+                    <div class="gallery-item reveal">
+                        <img src="images/galvaniz.png" alt="Edirne Jandarma Komutanlığı Projesi" id="g1-img">
+                        <div class="gallery-overlay">
+                            <h4 id="g1-t">Edirne Jandarma Komutanlığı Projesi</h4>
+                            <p id="g1-d">150 Ton Sıcak Daldırma Galvaniz Su Deposu Kurulumu</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item reveal">
+                        <img src="images/grp.png" alt="Aliağa Smart Güneş Enerjisi Projesi" id="g2-img">
+                        <div class="gallery-overlay">
+                            <h4 id="g2-t">Aliağa Smart Güneş Teknolojileri Projesi</h4>
+                            <p id="g2-d">300 Ton GRP Modüler İçme Suyu Depolama Sistemi</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item reveal">
+                        <img src="images/paslanmaz.png" alt="Vakko Hotel Projesi" id="g3-img">
+                        <div class="gallery-overlay">
+                            <h4 id="g3-t">Vakko Hotel Projesi</h4>
+                            <p id="g3-d">80 Ton AISI 316 Paslanmaz Modüler Depo ve Hidrofor Grubu</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item reveal">
+                        <img src="images/termoplastik.png" alt="Mehmet Genç Külliyesi Projesi" id="g4-img">
+                        <div class="gallery-overlay">
+                            <h4 id="g4-t">Marmara Üniversitesi Mehmet Genç Külliyesi</h4>
+                            <p id="g4-d">Yangın İstasyonu Pompa Grupları ve Denge Tankı Entegrasyonu</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section id="faq" class="faq-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 id="faq-title">Sıkça Sorulan Sorular</h2>
+                    <p id="faq-desc">Modüler su depoları ve kurulum süreçleri hakkında bilmek istedikleriniz.</p>
+                </div>
+                <div class="faq-grid">
+                    <div class="faq-item reveal">
+                        <h3 id="f1-q">Modüler su depolarının betonarme depolara göre avantajı nedir?</h3>
+                        <p id="f1-a">Modüler depolar korozyona uğramaz, çatlama sızdırma yapmaz. İç yüzeyi pürüzsüz
+                            olduğu için yosun ve bakteri üretimine engel olur. Ayrıca demonte taşındığından binaya zarar
+                            vermeden dar koridorlardan geçirilip yerinde montaj yapılabilir.</p>
+                    </div>
+                    <div class="faq-item reveal">
+                        <h3 id="f2-q">GRP (Kompozit) su depoları sıcak havadan etkilenir mi?</h3>
+                        <p id="f2-a">GRP panellerimiz yüksek basınç ve sıcaklık altında sıkıştırılarak üretilen kompozit
+                            malzemedir. UV stabilizatörlüdür, güneş ışığını geçirmedikleri için yosun oluşumu sıfırdır
+                            ve -40°C ile +50°C arasındaki sıcaklıklardan etkilenmezler.</p>
+                    </div>
+                    <div class="faq-item reveal">
+                        <h3 id="f3-q">Su deposu siparişinden sonra montaj ne kadar sürede tamamlanır?</h3>
+                        <p id="f3-a">Deponun tonajına bağlı olarak değişmekle birlikte, 100 tona kadar olan depolar
+                            cıvatalı birleşim sayesinde genellikle 1 veya 2 iş günü içerisinde uzman ekiplerimiz
+                            tarafından kurularak test aşamasına geçilir.</p>
+                    </div>
+                    <div class="faq-item reveal">
+                        <h3 id="f4-q">Hangi depolar kullanım suyu deposu olarak kullanılabilir?</h3>
+                        <p id="f4-a">304 ve 316 kalite paslanmaz çelik modüler su depoları, GRP (Cam Elyaf Takviyeli
+                            Kompozit) su depoları ve termoplastik kaplamalı modüler depolar, hijyenik ve gıdaya uygun
+                            yapıları sayesinde kullanım suyu deposu olarak güvenle kullanılabilir.</p>
+                    </div>
+                    <div class="faq-item reveal">
+                        <h3 id="f5-q">Hangi depoları kullanım suyu deposu olarak kullanamayız?</h3>
+                        <p id="f5-a">Sıcak daldırma galvaniz ve pre-galvaniz modüler depolar ile koruyucu jelkot
+                            kaplaması bulunmayan polyester depolar kullanım suyu olarak kullanılmamalıdır. Bu depolar
+                            korozyon riski nedeniyle yangın suyu veya tarımsal sulama suyu için uygundur.</p>
+                    </div>
+                    <div class="faq-item reveal">
+                        <h3 id="f6-q">Su deposu temizliği ne sıklıkla yapılmalıdır?</h3>
+                        <p id="f6-a">Sağlığınızı korumak ve OLASI bakteri/yosun oluşumunu engellemek amacıyla, su
+                            depolarının yılda en az bir kez profesyonel ekipler tarafından temizlenmesi ve dezenfekte
+                            edilmesi önerilmektedir.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="contact-section">
+            <div class="container">
+                <div class="contact-wrapper">
+                    <div class="contact-info reveal">
+                        <div>
+                            <h2 id="contact-title">Mühendislerimizle İletişime Geçin</h2>
+                            <p id="contact-desc">Projenize özel fiyat teklifi almak, su deposu hacim hesabı yaptırmak
+                                veya teknik detayları görüşmek için hemen ulaşın.</p>
+                        </div>
+                        <div class="info-details">
+                            <div class="info-item">
+                                <span class="icon">📍</span>
+                                <div>
+                                    <h4 id="c-addr-t">Fabrika & Ofis Adresi</h4>
+                                    <p id="contact-address">İOSB, Metal İş Sanayi Sitesi 15. Blok No:42, Başakşehir /
+                                        İstanbul</p>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <span class="icon">🕒</span>
+                                <div>
+                                    <h4 id="c-hours-t">Çalışma Saatleri</h4>
+                                    <p id="contact-hours">Pazartesi - Cumartesi: 08:30 - 18:30 (Pazar Kapalı)</p>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <span class="icon">📞</span>
+                                <div>
+                                    <h4 id="c-phone-t">Telefon Numarası</h4>
+                                    <p id="contact-phone">+90 (212) 555 44 33</p>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <span class="icon">📧</span>
+                                <div>
+                                    <h4 id="c-email-t">E-Posta Adresi</h4>
+                                    <p id="contact-email">info@atlassudepolari.com</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="social-links">
+                            <a href="#" id="contact-ig">IG</a>
+                            <a href="#" id="contact-ln">LN</a>
+                            <a href="#" id="contact-yt">YT</a>
+                        </div>
+                    </div>
+                    <div class="contact-form reveal">
+                        <form id="contact-form-el">
+                            <div class="form-group">
+                                <label for="form-name">Ad Soyad / Firma Unvanı</label>
+                                <input type="text" id="form-name" placeholder="Örn: Atlas Mühendislik Ltd." required>
+                            </div>
+                            <div class="form-group">
+                                <label for="form-email">E-Posta Adresiniz</label>
+                                <input type="email" id="form-email" placeholder="isim@sirketiniz.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="form-product">İlgilendiğiniz Ürün Grubu</label>
+                                <select id="form-product" required>
+                                    <option value="" disabled selected>Ürün Seçiniz</option>
+                                    <option value="paslanmaz">Modüler Paslanmaz Çelik Depolar</option>
+                                    <option value="grp">GRP Kompozit Depolar</option>
+                                    <option value="galvaniz">Sıcak Daldırma Galvaniz Depolar</option>
+                                    <option value="mekanik">Mekanik Tesisat & Pompa Grupları</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="form-message">Mesajınız / Proje Detayları</label>
+                                <textarea id="form-message" rows="4"
+                                    placeholder="Depo hacmi, montaj yeri ve özel istekleriniz varsa belirtin..."></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary" id="form-submit-btn">Teklif Talebi
+                                Gönder</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <a href="#">Atlas <span>Su Depoları</span></a>
+                </div>
+                <p id="footer-copy">&copy; 2026 Atlas Su Depoları ve Mekanik Sistemler. Tüm Hakları Saklıdır.</p>
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-links">
+                    <a href="#about" id="fl-about">Hakkımızda</a>
+                    <a href="#services" id="fl-services">Ürünlerimiz</a>
+                    <a href="#contact" id="fl-contact">İletişim</a>
+                </div>
+                <p style="font-size: 0.8rem; color: rgba(255,255,255,0.4);" id="footer-designed">Designed by Antigravity
+                    AI</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Popup -->
+    <div id="wa-popup" class="wa-popup-overlay">
+        <div class="wa-popup-container">
+            <div class="wa-popup-header">
+                <div class="wa-header-info">
+                    <img src="images/about.png" alt="Mühendis Temsilcisi" class="wa-avatar">
+                    <div class="wa-status">
+                        <span class="wa-name">Atlas Teknik Destek</span>
+                        <span class="wa-online">● Çevrimiçi</span>
+                    </div>
+                </div>
+                <button id="close-wa" class="wa-close">&times;</button>
+            </div>
+            <div class="wa-popup-body">
+                <div class="wa-message">
+                    <p>Merhaba! Atlas Su Depoları teknik destek hattına hoş geldiniz. Size nasıl yardımcı olabiliriz? 😊
+                    </p>
+                    <span class="wa-time">Şimdi</span>
+                </div>
+                <div class="wa-message">
+                    <p>Modüler su depoları fiyat teklifi veya teknik hacim hesabı almak için bilgilerinizi buradan da
+                        iletebilirsiniz.</p>
+                    <span class="wa-time">Şimdi</span>
+                </div>
+            </div>
+            <div class="wa-popup-footer">
+                <a href="https://wa.me/902125554433" class="wa-btn" target="_blank" id="wa-chat-link">WhatsApp ile
+                    Görüşmeyi Başlat</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/902125554433" class="whatsapp-float" target="_blank" id="wa-float-btn">
+        <svg viewBox="0 0 32 32" class="whatsapp-icon">
+            <path
+                d="M16 0c-8.837 0-16 7.163-16 16 0 2.825 0.733 5.48 2.01 7.79l-2.01 7.21 7.385-1.935c2.261 1.074 4.805 1.685 7.49 1.685 8.837 0 16-7.163 16-16s-7.163-16-16-16zM16 29.355c-2.393 0-4.646-0.612-6.615-1.683l-0.474-0.258-4.383 1.148 1.168-4.188-0.284-0.45c-1.182-1.879-1.864-4.106-1.864-6.494 0-7.018 5.71-12.727 12.727-12.727s12.727 5.71 12.727 12.727-5.71 12.727-12.727 12.727zM22.564 19.34c-0.358-0.18-2.122-1.048-2.453-1.168-0.331-0.12-0.573-0.18-0.814 0.18-0.241 0.361-0.934 1.168-1.145 1.411-0.211 0.241-0.422 0.271-0.78 0.090-0.358-0.181-1.514-0.558-2.883-1.78-1.066-0.952-1.786-2.127-1.996-2.489-0.211-0.361-0.023-0.557 0.158-0.736 0.162-0.161 0.358-0.422 0.542-0.633 0.181-0.211 0.241-0.361 0.361-0.603 0.121-0.241 0.060-0.452-0.030-0.633s-0.814-1.958-1.115-2.68c-0.292-0.706-0.592-0.61-0.814-0.622-0.211-0.010-0.452-0.011-0.693-0.011s-0.633 0.090-0.964 0.452c-0.331 0.361-1.265 1.235-1.265 3.013s1.295 3.495 1.476 3.736c0.181 0.241 2.548 3.892 6.173 5.46 0.863 0.373 1.536 0.595 2.061 0.762 0.866 0.275 1.655 0.236 2.278 0.143 0.695-0.104 2.122-0.868 2.423-1.711 0.301-0.843 0.301-1.566 0.211-1.711s-0.331-0.241-0.693-0.422z">
+            </path>
+        </svg>
+    </a>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

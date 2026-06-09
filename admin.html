@@ -1,0 +1,1679 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="data:,">
+    <title>Atlas | CMS Yönetim Paneli</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Admin-specific Panel Styles */
+        :root {
+            --admin-bg-dark: #0f172a;
+            --admin-sidebar-bg: #1e293b;
+            --admin-primary: #3b82f6;
+            --admin-primary-hover: #2563eb;
+            --admin-success: #10b981;
+            --admin-danger: #ef4444;
+            --admin-warning: #f59e0b;
+            --admin-white: #ffffff;
+            --admin-gray-light: #f1f5f9;
+            --admin-gray-text: #94a3b8;
+            --admin-border: #334155;
+            --admin-text: #e2e8f0;
+        }
+
+        body.admin-body {
+            background-color: #0b0f19;
+            color: var(--admin-text);
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Login Screen */
+        .admin-login-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, #090d16 0%, #1e293b 100%);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .admin-login-card {
+            background: #1e293b;
+            padding: 3rem;
+            border-radius: 20px;
+            width: 420px;
+            max-width: 100%;
+            text-align: center;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--admin-border);
+        }
+
+        .admin-login-card h1 {
+            font-family: 'Outfit', sans-serif;
+            color: var(--admin-white);
+            margin-bottom: 0.5rem;
+            font-size: 2rem;
+        }
+
+        .admin-login-card h1 span {
+            color: var(--admin-primary);
+        }
+
+        .admin-login-card p {
+            color: var(--admin-gray-text);
+            margin-bottom: 2rem;
+            font-size: 0.9rem;
+        }
+
+        .admin-login-card input {
+            width: 100%;
+            padding: 0.9rem 1.2rem;
+            margin-bottom: 1.2rem;
+            border: 1px solid var(--admin-border);
+            border-radius: 8px;
+            background: #0f172a;
+            color: var(--admin-white);
+            font-size: 0.95rem;
+            transition: 0.3s;
+        }
+
+        .admin-login-card input:focus {
+            border-color: var(--admin-primary);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+        }
+
+        /* Sidebar Styling */
+        .admin-sidebar {
+            position: fixed;
+            top: 0; left: 0;
+            width: 280px;
+            height: 100vh;
+            background: var(--admin-sidebar-bg);
+            color: var(--admin-white);
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 4px 0 25px rgba(0,0,0,0.4);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border-right: 1px solid var(--admin-border);
+        }
+
+        .admin-sidebar.collapsed {
+            transform: translateX(-280px);
+        }
+
+        .admin-header {
+            padding: 2rem;
+            border-bottom: 1px solid var(--admin-border);
+        }
+
+        .admin-header h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.4rem;
+            color: var(--admin-white);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .admin-header h2 span {
+            color: var(--admin-primary);
+        }
+
+        .admin-nav {
+            flex: 1;
+            padding: 1.5rem 1rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .admin-menu-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0.85rem 1.2rem;
+            border-radius: 8px;
+            color: var(--admin-gray-text);
+            font-weight: 500;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .admin-menu-item:hover,
+        .admin-menu-item.active {
+            color: var(--admin-white);
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        .admin-menu-item.active {
+            background-color: var(--admin-primary);
+            color: var(--admin-white);
+        }
+
+        .admin-menu-item .badge {
+            margin-left: auto;
+            background-color: var(--admin-danger);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .admin-status-bar {
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.2);
+            border-top: 1px solid var(--admin-border);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .admin-status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: var(--admin-danger);
+            box-shadow: 0 0 8px var(--admin-danger);
+        }
+
+        .admin-status-dot.active {
+            background-color: var(--admin-success);
+            box-shadow: 0 0 8px var(--admin-success);
+        }
+
+        .admin-status-text {
+            font-size: 0.8rem;
+            color: var(--admin-gray-text);
+        }
+
+        /* Toggle Sidebar Button */
+        .admin-toggle-sidebar {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            z-index: 1000;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background-color: var(--admin-primary);
+            color: var(--admin-white);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: 0.3s;
+        }
+
+        .admin-toggle-sidebar:hover {
+            transform: scale(1.05);
+            background-color: var(--admin-primary-hover);
+        }
+
+        /* Main Workspace Panels */
+        .admin-workspace {
+            margin-left: 280px;
+            width: calc(100% - 280px);
+            min-height: 100vh;
+            transition: margin-left 0.3s ease, width 0.3s ease;
+        }
+
+        body.collapsed .admin-workspace {
+            margin-left: 0;
+            width: 100%;
+        }
+
+        /* Editor Overlay for visual elements */
+        #site-preview {
+            background: #ffffff;
+            min-height: 100vh;
+        }
+
+        /* Enable Contenteditable Highlights */
+        [contenteditable="true"] {
+            outline: 2px dashed var(--admin-primary) !important;
+            outline-offset: 4px;
+            cursor: text !important;
+        }
+
+        [contenteditable="true"]:focus {
+            background-color: rgba(59, 130, 246, 0.08) !important;
+        }
+
+        /* Action Buttons */
+        .admin-btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: 0.2s;
+        }
+
+        .admin-btn-primary { background-color: var(--admin-primary); color: white; }
+        .admin-btn-primary:hover { background-color: var(--admin-primary-hover); }
+
+        .admin-btn-success { background-color: var(--admin-success); color: white; }
+        .admin-btn-success:hover { background-color: #059669; }
+
+        .admin-btn-danger { background-color: var(--admin-danger); color: white; }
+        .admin-btn-danger:hover { background-color: #dc2626; }
+
+        .admin-btn-secondary { background-color: var(--admin-border); color: var(--admin-text); }
+        .admin-btn-secondary:hover { background-color: #475569; }
+
+        /* Panels Container */
+        .admin-panel {
+            display: none;
+            padding: 3rem;
+        }
+
+        .admin-panel.active {
+            display: block;
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2.5rem;
+            border-bottom: 1px solid var(--admin-border);
+            padding-bottom: 1.5rem;
+        }
+
+        .panel-header h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.8rem;
+            color: var(--admin-white);
+        }
+
+        /* Dashboard Overview Grid */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat-card {
+            background-color: var(--admin-sidebar-bg);
+            border: 1px solid var(--admin-border);
+            border-radius: 12px;
+            padding: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .stat-icon {
+            font-size: 2.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            width: 60px;
+            height: 60px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .stat-info h3 {
+            font-size: 0.85rem;
+            color: var(--admin-gray-text);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+
+        .stat-info .value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--admin-white);
+            font-family: 'Outfit', sans-serif;
+        }
+
+        /* Tables & Lists */
+        .admin-card {
+            background-color: var(--admin-sidebar-bg);
+            border: 1px solid var(--admin-border);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .admin-card h2 {
+            font-size: 1.25rem;
+            margin-bottom: 1.5rem;
+            color: var(--admin-white);
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .admin-table-container {
+            overflow-x: auto;
+        }
+
+        table.admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        table.admin-table th, 
+        table.admin-table td {
+            padding: 1rem 1.2rem;
+            border-bottom: 1px solid var(--admin-border);
+            font-size: 0.9rem;
+        }
+
+        table.admin-table th {
+            color: var(--admin-gray-text);
+            font-weight: 600;
+            background: rgba(0,0,0,0.1);
+        }
+
+        table.admin-table td {
+            color: var(--admin-text);
+        }
+
+        table.admin-table tr:hover td {
+            background: rgba(255,255,255,0.02);
+        }
+
+        /* Message Details Layout */
+        .message-row.unread td {
+            font-weight: 600;
+            color: var(--admin-white);
+        }
+
+        /* Section Settings & Builder Styling inside live edit */
+        .admin-sec-controls {
+            position: absolute;
+            top: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 9998;
+            display: flex;
+            gap: 8px;
+            background: rgba(15, 23, 42, 0.95);
+            padding: 6px;
+            border-radius: 8px;
+            border: 1px solid var(--admin-border);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            pointer-events: all !important;
+        }
+
+        .admin-sec-controls button {
+            background: transparent;
+            color: var(--admin-text);
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: 0.2s;
+        }
+
+        .admin-sec-controls button:hover {
+            background-color: var(--admin-primary);
+            color: white;
+        }
+
+        /* Module Library Modal */
+        .module-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-top: 1.5rem;
+        }
+
+        .module-card {
+            background: rgba(0,0,0,0.2);
+            border: 2px solid var(--admin-border);
+            border-radius: 10px;
+            padding: 1.2rem;
+            cursor: pointer;
+            text-align: center;
+            transition: 0.2s;
+        }
+
+        .module-card:hover {
+            border-color: var(--admin-primary);
+            background: rgba(59,130,246,0.08);
+            transform: translateY(-2px);
+        }
+
+        .module-card .mod-icon {
+            font-size: 2rem;
+            margin-bottom: 8px;
+        }
+
+        .module-card .mod-name {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--admin-white);
+            margin-bottom: 4px;
+        }
+
+        .module-card .mod-desc {
+            font-size: 0.7rem;
+            color: var(--admin-gray-text);
+            line-height: 1.3;
+        }
+
+        .admin-modal-content.wide {
+            width: 700px;
+        }
+
+        .admin-delete-service {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            z-index: 999;
+            background-color: var(--admin-danger);
+            color: white;
+            border: 2px solid white;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            transition: 0.2s;
+        }
+
+        .admin-delete-service:hover {
+            transform: scale(1.1);
+        }
+
+        /* Editor Toolbar */
+        .editor-top-bar {
+            background-color: var(--admin-sidebar-bg);
+            border-bottom: 1px solid var(--admin-border);
+            padding: 1rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 998;
+        }
+
+        .editor-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+            font-family: 'Outfit', sans-serif;
+            color: var(--admin-white);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .editor-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        /* Modals Styling */
+        .admin-modal {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 20000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            backdrop-filter: blur(4px);
+        }
+
+        .admin-modal-content {
+            background-color: var(--admin-sidebar-bg);
+            border: 1px solid var(--admin-border);
+            padding: 2.5rem;
+            border-radius: 16px;
+            width: 480px;
+            max-width: 100%;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        .admin-modal-content h3 {
+            font-family: 'Outfit', sans-serif;
+            color: var(--admin-white);
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .admin-modal-content p {
+            color: var(--admin-gray-text);
+            font-size: 0.85rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-field {
+            margin-bottom: 1.25rem;
+        }
+
+        .modal-field label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--admin-text);
+        }
+
+        .modal-field input,
+        .modal-field textarea,
+        .modal-field select {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid var(--admin-border);
+            background-color: #0f172a;
+            color: white;
+            border-radius: 8px;
+            font-family: inherit;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 2rem;
+            justify-content: flex-end;
+        }
+
+        /* Products list grid inside panel */
+        .product-admin-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .product-admin-card {
+            background-color: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--admin-border);
+            border-radius: 8px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-admin-img {
+            height: 160px;
+            background-color: #1e293b;
+        }
+
+        .product-admin-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-admin-info {
+            padding: 1.2rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .product-admin-info h4 {
+            font-size: 1.05rem;
+            color: var(--admin-white);
+            margin-bottom: 6px;
+        }
+
+        .product-admin-info p {
+            color: var(--admin-gray-text);
+            font-size: 0.8rem;
+            line-height: 1.4;
+            margin-bottom: 1rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .product-card-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .product-card-actions button {
+            flex: 1;
+            padding: 6px;
+            font-size: 0.75rem;
+            border-radius: 4px;
+        }
+
+        /* Notification Toast */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: var(--admin-success);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            font-weight: 600;
+            z-index: 10005;
+            display: none;
+            animation: toastIn 0.3s ease;
+        }
+
+        @keyframes toastIn {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        /* Fixed preview styles helper */
+        #site-preview header,
+        #site-preview .whatsapp-float,
+        #site-preview #wa-popup { pointer-events: none !important; }
+        #site-preview iframe { pointer-events: none !important; }
+
+        /* WordPress-style Nav Groups */
+        .nav-group-title {
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            color: var(--admin-gray-text);
+            padding: 1.2rem 1.2rem 0.4rem;
+            opacity: 0.6;
+        }
+        .nav-group { margin-bottom: 0.5rem; }
+        .nav-group + .nav-group { border-top: 1px solid rgba(255,255,255,0.05); padding-top: 0.5rem; }
+
+        /* Settings Form Tabs */
+        .settings-tabs { display: flex; gap: 4px; margin-bottom: 2rem; flex-wrap: wrap; }
+        .settings-tab-btn {
+            padding: 0.55rem 1.1rem; border-radius: 6px; border: 1px solid var(--admin-border);
+            background: transparent; color: var(--admin-gray-text); cursor: pointer; font-size: 0.85rem; font-weight: 600; transition: 0.2s;
+        }
+        .settings-tab-btn.active { background: var(--admin-primary); color: white; border-color: var(--admin-primary); }
+        .settings-tab-pane { display: none; }
+        .settings-tab-pane.active { display: block; }
+        .settings-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+        .settings-form-grid.single { grid-template-columns: 1fr; }
+        .form-group { margin-bottom: 1.25rem; }
+        .form-group label { display: block; margin-bottom: 0.5rem; font-size: 0.85rem; font-weight: 600; color: var(--admin-text); }
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%; padding: 0.8rem 1rem; border: 1px solid var(--admin-border);
+            background: #0f172a; color: white; border-radius: 8px; font-family: inherit; font-size: 0.9rem;
+            transition: 0.2s;
+        }
+        .form-group input:focus, .form-group textarea:focus { border-color: var(--admin-primary); outline: none; }
+        .form-group .hint { font-size: 0.75rem; color: var(--admin-gray-text); margin-top: 4px; }
+        .color-row { display: flex; align-items: center; gap: 12px; }
+        .color-row input[type=color] { width: 50px; height: 40px; border: none; border-radius: 8px; cursor: pointer; background: none; }
+
+        /* Media Library */
+        .media-upload-zone {
+            border: 2px dashed var(--admin-border); border-radius: 12px; padding: 3rem;
+            text-align: center; cursor: pointer; transition: 0.2s; margin-bottom: 2rem;
+        }
+        .media-upload-zone:hover { border-color: var(--admin-primary); background: rgba(59,130,246,0.05); }
+        .media-upload-zone .upload-icon { font-size: 3rem; margin-bottom: 1rem; }
+        .media-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1rem; }
+        .media-item { position: relative; border-radius: 8px; overflow: hidden; border: 2px solid var(--admin-border); cursor: pointer; transition: 0.2s; }
+        .media-item:hover { border-color: var(--admin-primary); }
+        .media-item img { width: 100%; height: 120px; object-fit: cover; display: block; }
+        .media-item .media-name { font-size: 0.7rem; padding: 6px; color: var(--admin-gray-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .media-item .media-delete { position: absolute; top: 4px; right: 4px; background: var(--admin-danger); color: white; border: none; border-radius: 4px; width: 22px; height: 22px; cursor: pointer; font-size: 0.7rem; display: none; align-items: center; justify-content: center; }
+        .media-item:hover .media-delete { display: flex; }
+        .media-copy-url { font-size: 0.7rem; padding: 4px 8px; background: var(--admin-primary); color: white; border: none; border-radius: 4px; cursor: pointer; width: 100%; margin-top: 2px; }
+
+        /* Menu Editor */
+        .menu-list { list-style: none; padding: 0; }
+        .menu-list-item { display: flex; align-items: center; gap: 10px; padding: 0.8rem 1rem; background: rgba(0,0,0,0.2); border-radius: 8px; margin-bottom: 8px; border: 1px solid var(--admin-border); }
+        .menu-list-item .drag-handle { cursor: grab; color: var(--admin-gray-text); font-size: 1.2rem; }
+        .menu-list-item input { flex: 1; background: #0f172a; border: 1px solid var(--admin-border); color: white; padding: 0.4rem 0.6rem; border-radius: 4px; font-size: 0.85rem; }
+        .menu-list-item .menu-delete-btn { background: none; border: none; color: var(--admin-danger); cursor: pointer; font-size: 1rem; }
+    </style>
+</head>
+<body class="admin-body">
+
+    <!-- LOGIN SCREEN -->
+    <div id="admin-login" class="admin-login-overlay">
+        <div class="admin-login-card">
+            <h1>Atlas <span>CMS</span></h1>
+            <p>Atlas Su Depoları Yönetim Paneli</p>
+            <input type="text" id="admin-user" placeholder="Kullanıcı Adı (admin)">
+            <input type="password" id="admin-pass" placeholder="Parola (atlas123)">
+            <button class="admin-btn admin-btn-primary" style="width: 100%; padding: 0.9rem;" id="admin-login-btn">Sistemi Başlat</button>
+        </div>
+    </div>
+
+    <!-- SIDEBAR NAVIGATION -->
+    <aside id="admin-sidebar" class="admin-sidebar" style="display: none;">
+        <div class="admin-header">
+            <h2>Atlas <span>Su Depoları</span></h2>
+            <p style="font-size: 0.75rem; color: var(--admin-gray-text); margin-top: 4px;">Web Yönetim Modülü v3.0</p>
+        </div>
+        <div class="admin-nav">
+            <!-- Dashboard -->
+            <div class="nav-group">
+                <div class="admin-menu-item active" data-target="panel-dashboard"><span>📊</span> Dashboard</div>
+            </div>
+
+            <!-- İçerik Grubu -->
+            <div class="nav-group">
+                <div class="nav-group-title">İçerik</div>
+                <div class="admin-menu-item" data-target="panel-editor"><span>🎨</span> Canlı Editör</div>
+                <div class="admin-menu-item" data-target="panel-products"><span>📦</span> Ürün Kataloğu</div>
+                <div class="admin-menu-item" data-target="panel-why"><span>🌟</span> Neden Atlas?</div>
+                <div class="admin-menu-item" data-target="panel-media"><span>🖼️</span> Medya Kütüphanesi</div>
+            </div>
+
+            <!-- Müşteri Grubu -->
+            <div class="nav-group">
+                <div class="nav-group-title">Müşteri</div>
+                <div class="admin-menu-item" data-target="panel-messages"><span>📧</span> Gelen Teklifler <span class="badge" id="msg-badge-sidebar" style="display:none;">0</span></div>
+                <div class="admin-menu-item" data-target="panel-blog"><span>📝</span> Blog Yazıları <span class="badge" id="blog-badge-sidebar" style="display:none;">0</span></div>
+            </div>
+
+            <!-- Görünüm Grubu -->
+            <div class="nav-group">
+                <div class="nav-group-title">Görünüm</div>
+                <div class="admin-menu-item" data-target="panel-appearance"><span>🎨</span> Tema Renkleri</div>
+                <div class="admin-menu-item" data-target="panel-menu"><span>🧭</span> Menü Düzenleyici</div>
+            </div>
+
+            <!-- Ayarlar Grubu -->
+            <div class="nav-group">
+                <div class="nav-group-title">Ayarlar</div>
+                <div class="admin-menu-item" data-target="panel-settings"><span>⚙️</span> Site Ayarları</div>
+            </div>
+
+            <!-- Yöneticiler Grubu -->
+            <div class="nav-group">
+                <div class="nav-group-title">Yöneticiler</div>
+                <div class="admin-menu-item" data-target="panel-users"><span>👥</span> Kullanıcı Yönetimi</div>
+            </div>
+
+            <!-- Sistem -->
+            <div class="nav-group">
+                <div class="nav-group-title">Sistem</div>
+                <div class="admin-menu-item" data-target="panel-system"><span>💾</span> Yedek & Geri Yükle</div>
+            </div>
+        </div>
+
+        <div class="admin-status-bar">
+            <div id="admin-status-dot" class="admin-status-dot"></div>
+            <span id="admin-status-text" class="admin-status-text">Düzenleme Pasif</span>
+        </div>
+
+        <div style="padding: 1.2rem; border-top: 1px solid var(--admin-border);">
+            <button id="admin-logout" style="width:100%;background:none;border:none;color:var(--admin-danger);cursor:pointer;font-size:0.85rem;font-weight:600;text-align:left;display:flex;align-items:center;gap:8px;">
+                <span>🚪</span> Güvenli Çıkış
+            </button>
+        </div>
+    </aside>
+
+    <!-- Sidebar Toggle Button -->
+    <button id="admin-toggle-panel" class="admin-toggle-sidebar" style="display: none;">☰</button>
+
+    <!-- MAIN WORKSPACE -->
+    <div class="admin-workspace" style="display: none;">
+        
+        <!-- DASHBOARD PANEL -->
+        <div id="panel-dashboard" class="admin-panel active">
+            <div class="panel-header">
+                <h1>Yönetim Paneli Özet</h1>
+                <span id="dashboard-date" style="color: var(--admin-gray-text); font-size: 0.9rem;">20 Mayis 2026</span>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">📦</div>
+                    <div class="stat-info">
+                        <h3>Katalog Ürünleri</h3>
+                        <div class="value" id="stat-products-count">0</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📧</div>
+                    <div class="stat-info">
+                        <h3>Teklif Talepleri</h3>
+                        <div class="value" id="stat-messages-count">0</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📂</div>
+                    <div class="stat-info">
+                        <h3>Sayfa Bölümleri</h3>
+                        <div class="value" id="stat-sections-count">0</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⚡</div>
+                    <div class="stat-info">
+                        <h3>Veritabanı</h3>
+                        <div class="value" style="font-size: 1.2rem; color: var(--admin-success); font-weight: bold;">Aktif (Local)</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="admin-card">
+                <h2>Son Gelen Teklif Talepleri</h2>
+                <div class="admin-table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Tarih</th>
+                                <th>Ad Soyad / Firma</th>
+                                <th>E-Posta</th>
+                                <th>Ürün Grubu</th>
+                                <th>Durum</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dashboard-messages-table">
+                            <tr>
+                                <td colspan="5" style="text-align: center; color: var(--admin-gray-text);">Henüz mesaj bulunmuyor.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- LIVE EDITOR PANEL -->
+        <div id="panel-editor" class="admin-panel" style="padding: 0;">
+            <div class="editor-top-bar">
+                <div class="editor-title">
+                    <span>🖥️</span> Canlı Görsel Düzenleyici Modu
+                </div>
+                <div class="editor-actions">
+                    <button class="admin-btn admin-btn-secondary" id="editor-btn-toggle-edit">Düzenlemeyi Başlat</button>
+                    <button class="admin-btn admin-btn-danger" id="editor-btn-reset">Değişiklikleri Sıfırla</button>
+                    <button class="admin-btn admin-btn-success" id="editor-btn-save">Değişiklikleri Yayınla</button>
+                </div>
+            </div>
+            
+            <div style="background-color: var(--admin-sidebar-bg); padding: 10px 2rem; display: flex; gap: 15px; border-bottom: 1px solid var(--admin-border);">
+                <button class="admin-btn admin-btn-primary" id="editor-add-service-btn" style="padding: 5px 12px; font-size: 0.8rem;">+ Yeni Ürün Kartı Ekle</button>
+                <button class="admin-btn admin-btn-primary" id="editor-add-module-btn" style="padding: 5px 12px; font-size: 0.8rem; background-color: #8b5cf6;">📦 Modül Ekle</button>
+                <span style="color: var(--admin-gray-text); font-size: 0.8rem; align-self: center;">* Düzenleme modunda yazıları çift tıklayıp, görsellere tıklayarak URL değiştirebilirsiniz. Kaydet → Yayınla.</span>
+            </div>
+
+            <!-- SITE LIVE PREVIEW CONTAINER -->
+            <div class="site-preview-container" style="background: #ffffff; min-height: 100vh; position: relative;">
+                <iframe id="site-preview-iframe" src="index.html?edit=false" style="width: 100%; height: calc(100vh - 160px); border: none; background: #ffffff; display: block;"></iframe>
+            </div>
+        </div>
+
+        <!-- PRODUCT CATALOG PANEL -->
+        <div id="panel-products" class="admin-panel">
+            <div class="panel-header">
+                <h1>Ürün Kataloğu Yönetimi</h1>
+                <button class="admin-btn admin-btn-primary" id="catalog-add-btn">+ Yeni Ürün Ekle</button>
+            </div>
+            
+            <div class="admin-card">
+                <h2>Katalogdaki Ürünler</h2>
+                <div class="product-admin-grid" id="catalog-grid-container">
+                    <!-- Products dynamically rendered here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- WHY CHOOSE US PANEL -->
+        <div id="panel-why" class="admin-panel">
+            <div class="panel-header">
+                <h1>🌟 "Neden Atlas?" Kartları Yönetimi</h1>
+                <button class="admin-btn admin-btn-primary" id="why-add-btn">+ Yeni Kart Ekle</button>
+            </div>
+            <div class="admin-card">
+                <p style="color:var(--admin-gray-text); margin-bottom:1.5rem;">Ana sayfadaki "Neden Atlas Su Depoları?" bölümünde sergilenen özellikleri yönetin.</p>
+                <div id="why-cards-grid" style="display:grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem;">
+                    <!-- Dynamically rendered cards -->
+                </div>
+            </div>
+        </div>
+
+        <!-- WHY CARD MODAL -->
+        <div id="why-card-modal" class="admin-modal" style="display:none;">
+            <div class="admin-modal-content">
+                <h3 id="why-modal-title">Yeni Kart Ekle</h3>
+                <input type="hidden" id="why-edit-index" value="-1">
+                
+                <div class="modal-field">
+                    <label>Kart İkonu (Emoji veya Unicode, Örn: 🛠️, 🛡️, 💧)</label>
+                    <input type="text" id="why-card-icon" placeholder="🛠️" required>
+                </div>
+                
+                <div class="modal-field">
+                    <label>Kart Başlığı</label>
+                    <input type="text" id="why-card-title" placeholder="Örn: Yüksek Sismik Dayanım" required>
+                </div>
+                
+                <div class="modal-field">
+                    <label>Kart Açıklaması</label>
+                    <textarea id="why-card-desc" rows="4" placeholder="Kartın detaylı açıklaması..." required></textarea>
+                </div>
+
+                <div class="modal-actions">
+                    <button class="admin-btn admin-btn-secondary" id="close-why-modal">İptal</button>
+                    <button class="admin-btn admin-btn-primary" id="save-why-card">Kaydet</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- MESSAGES CENTER PANEL -->
+        <div id="panel-messages" class="admin-panel">
+            <div class="panel-header">
+                <h1>Gelen Teklif Talepleri</h1>
+                <button class="admin-btn admin-btn-danger" id="messages-clear-all-btn">Tümünü Temizle</button>
+            </div>
+
+            <div class="admin-card">
+                <h2>Müşteri Talepleri Listesi</h2>
+                <div class="admin-table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Tarih</th>
+                                <th>Ad Soyad / Firma</th>
+                                <th>E-Posta</th>
+                                <th>Ürün Grubu</th>
+                                <th>Mesaj / İstek Detayları</th>
+                                <th>İşlemler</th>
+                            </tr>
+                        </thead>
+                        <tbody id="messages-list-tbody">
+                            <!-- Messages generated dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- SITE SETTINGS PANEL (Tabbed) -->
+        <div id="panel-settings" class="admin-panel">
+            <div class="panel-header">
+                <h1>Site Ayarları</h1>
+                <button class="admin-btn admin-btn-success" id="save-settings-btn">💾 Ayarları Kaydet</button>
+            </div>
+            <div class="settings-tabs">
+                <button class="settings-tab-btn active" data-tab="tab-site">🏢 Site Bilgileri</button>
+                <button class="settings-tab-btn" data-tab="tab-contact">📍 İletişim</button>
+                <button class="settings-tab-btn" data-tab="tab-form">📋 Form Ayarları</button>
+                <button class="settings-tab-btn" data-tab="tab-social">🔗 Sosyal Medya</button>
+                <button class="settings-tab-btn" data-tab="tab-whatsapp">💬 WhatsApp</button>
+                <button class="settings-tab-btn" data-tab="tab-seo">🔍 SEO</button>
+            </div>
+
+            <!-- Tab: Site Bilgileri -->
+            <div class="settings-tab-pane active admin-card" id="tab-site">
+                <h2 style="margin-bottom:1.5rem;">🏢 Firma / Site Bilgileri</h2>
+                <div class="settings-form-grid">
+                    <div class="form-group"><label>Site / Firma Adı</label><input type="text" id="set-site-name" placeholder="Atlas Su Depoları"><p class="hint">Tarayıcı başlığında ve logoda görünür.</p></div>
+                    <div class="form-group"><label>Slogan / Tagline</label><input type="text" id="set-site-tagline" placeholder="Endüstriyel Su Depolamada Mühendislik Standartları"></div>
+                    <div class="form-group">
+                        <label>Logo Tipi</label>
+                        <select id="set-logo-type" style="padding:0.6rem;background:#1e293b;border:1px solid rgba(255,255,255,0.15);border-radius:8px;color:var(--admin-text-primary);width:100%;">
+                            <option value="text">Metin (Yazı) Logo</option>
+                            <option value="image">Görsel (Resim) Logo</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Logo Görseli</label>
+                        <div style="display:flex;gap:15px;align-items:center;">
+                            <div id="logo-preview-container" style="width:60px;height:60px;border:1px dashed rgba(255,255,255,0.2);border-radius:8px;display:flex;align-items:center;justify-content:center;background:#0f172a;overflow:hidden;flex-shrink:0;">
+                                <img id="logo-preview-img" style="max-width:100%;max-height:100%;object-fit:contain;display:none;">
+                                <span id="logo-preview-placeholder" style="color:var(--admin-text-secondary);font-size:12px;">Yok</span>
+                            </div>
+                            <div style="flex:1;display:flex;gap:10px;">
+                                <input type="text" id="set-logo-img" placeholder="images/logo.png veya https://..." style="flex:1;">
+                                <button class="admin-btn" id="select-logo-img-btn" style="padding:0.6rem 1rem;">Seç</button>
+                            </div>
+                        </div>
+                        <p class="hint">Alt logo (Footer) da otomatik olarak bu logodan oluşturulur.</p>
+                    </div>
+                    <div class="form-group"><label>Logo Metni (1. Kısım)</label><input type="text" id="set-logo-text" placeholder="ATLAS"></div>
+                    <div class="form-group"><label>Logo Metni (2. Kısım - Renkli)</label><input type="text" id="set-logo-span" placeholder="SU DEPOLARI"></div>
+                    <div class="form-group"><label>Kuruluş Yılı</label><input type="text" id="set-founded" placeholder="1999"></div>
+                    <div class="form-group"><label>Vergi Numarası (Opsiyonel)</label><input type="text" id="set-tax" placeholder="1234567890"></div>
+                    <div class="form-group">
+                        <label>Yazı Tipi (Global Font)</label>
+                        <select id="set-site-font" style="padding:0.6rem;background:#1e293b;border:1px solid rgba(255,255,255,0.15);border-radius:8px;color:var(--admin-text-primary);width:100%;">
+                            <option value="'Outfit', sans-serif">Outfit (Modern - Varsayılan)</option>
+                            <option value="'Inter', sans-serif">Inter (Temiz & Teknik)</option>
+                            <option value="'Poppins', sans-serif">Poppins (Yuvarlak & Şık)</option>
+                            <option value="'Playfair Display', serif">Playfair Display (Klasik & Zarif)</option>
+                            <option value="'Montserrat', sans-serif">Montserrat (Güçlü & Modern)</option>
+                            <option value="Arial, sans-serif">Arial (Sade)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Alt Kısım Tasarımcı Bilgisi (Footer Credit)</label>
+                        <input type="text" id="set-footer-designed" placeholder="Designed by Antigravity AI">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab: İletişim -->
+            <div class="settings-tab-pane admin-card" id="tab-contact">
+                <h2 style="margin-bottom:1.5rem;">📍 İletişim Bilgileri</h2>
+                <div class="settings-form-grid">
+                    <div class="form-group"><label>Telefon 1 (Ana Hat)</label><input type="text" id="set-phone" placeholder="+90 (212) 555 44 33"></div>
+                    <div class="form-group"><label>Telefon 2 (Mobil/Gsm)</label><input type="text" id="set-phone2" placeholder="+90 532 555 44 33"></div>
+                    <div class="form-group"><label>E-Posta Adresi</label><input type="email" id="set-email" placeholder="info@atlassudepolari.com"></div>
+                    <div class="form-group"><label>Çalışma Saatleri</label><input type="text" id="set-hours" placeholder="Pzt-Cmt: 08:30 - 18:30"></div>
+                </div>
+                <div class="form-group"><label>Tam Adres</label><textarea id="set-address" rows="3" placeholder="İOSB, Metal İş Sanayi Sitesi 15. Blok No:42, Başakşehir / İstanbul"></textarea></div>
+            </div>
+
+            <!-- Tab: Form Ayarları -->
+            <div class="settings-tab-pane admin-card" id="tab-form">
+                <h2 style="margin-bottom:1.5rem;">📋 Teklif/İletişim Formu Ayarları</h2>
+                <p style="color:var(--admin-gray-text);margin-bottom:1.5rem;">Sitedeki iletişim ve teklif formundaki alanları ve buton yazısını özelleştirin.</p>
+                <div class="form-group" style="margin-bottom:1.5rem;">
+                    <label>Gönder Butonu Yazısı</label>
+                    <input type="text" id="set-form-submit-text" placeholder="Teklif Talebi Gönder">
+                </div>
+                <div style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1.5rem;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+                        <h3 style="margin:0;">Form Alanları</h3>
+                        <button class="admin-btn admin-btn-secondary" id="form-add-field-btn" style="font-size:0.8rem; padding:4px 10px;">+ Yeni Alan Ekle</button>
+                    </div>
+                    <div id="form-fields-list" style="display:flex; flex-direction:column; gap:1rem;">
+                        <!-- Rendered dynamically -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab: Sosyal Medya -->
+            <div class="settings-tab-pane admin-card" id="tab-social">
+                <h2 style="margin-bottom:1.5rem;">🔗 Sosyal Medya Bağlantıları</h2>
+                <div class="settings-form-grid">
+                    <div class="form-group"><label>📸 Instagram</label><input type="url" id="set-instagram" placeholder="https://instagram.com/kullanici"></div>
+                    <div class="form-group"><label>💼 LinkedIn</label><input type="url" id="set-linkedin" placeholder="https://linkedin.com/company/..."></div>
+                    <div class="form-group"><label>▶️ YouTube</label><input type="url" id="set-youtube" placeholder="https://youtube.com/@kanal"></div>
+                    <div class="form-group"><label>📘 Facebook</label><input type="url" id="set-facebook" placeholder="https://facebook.com/sayfa"></div>
+                    <div class="form-group"><label>🐦 Twitter / X</label><input type="url" id="set-twitter" placeholder="https://twitter.com/kullanici"></div>
+                </div>
+            </div>
+
+            <!-- Tab: WhatsApp -->
+            <div class="settings-tab-pane admin-card" id="tab-whatsapp">
+                <h2 style="margin-bottom:1.5rem;">💬 WhatsApp Destek Ayarları</h2>
+                <div class="settings-form-grid">
+                    <div class="form-group"><label>WhatsApp Numarası (Ülke kodu dahil, +sız)</label><input type="text" id="set-wa-number" placeholder="905325554433"><p class="hint">Örn: 905325554433 (90=Türkiye)</p></div>
+                    <div class="form-group"><label>Temsilci / Firma Adı</label><input type="text" id="set-wa-agent" placeholder="Atlas Teknik Destek"></div>
+                    <div class="form-group"><label>Destek Saatleri</label><input type="text" id="set-wa-hours" placeholder="08:00 - 20:00"></div>
+                </div>
+                <div class="form-group"><label>Otomatik Mesaj Metni</label><textarea id="set-wa-message" rows="3" placeholder="Merhaba! Su deposu fiyat teklifi almak istiyorum."></textarea></div>
+            </div>
+
+            <!-- Tab: SEO -->
+            <div class="settings-tab-pane admin-card" id="tab-seo">
+                <h2 style="margin-bottom:1.5rem;">🔍 SEO Ayarları</h2>
+                <div class="settings-form-grid single">
+                    <div class="form-group"><label>Meta Başlık (Title Tag)</label><input type="text" id="set-meta-title" placeholder="Atlas Su Depoları | Modüler Su Deposu"><p class="hint">Tarayıcı sekmesinde ve Google sonuçlarında görünür. Max 60 karakter önerilir.</p></div>
+                    <div class="form-group"><label>Meta Açıklama (Description)</label><textarea id="set-meta-desc" rows="3" placeholder="Paslanmaz, GRP, Galvaniz modüler su depoları. 25 yıllık mühendislik deneyimi..."></textarea><p class="hint">Google önizlemesinde görünür. 150-160 karakter önerilir.</p></div>
+                    <div class="form-group"><label>Anahtar Kelimeler (Keywords)</label><input type="text" id="set-keywords" placeholder="su deposu, modüler su deposu, GRP depo, paslanmaz depo"><p class="hint">Virgülle ayırın.</p></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MEDIA LIBRARY PANEL -->
+        <div id="panel-media" class="admin-panel">
+            <div class="panel-header">
+                <h1>🖼️ Medya Kütüphanesi</h1>
+                <span style="color:var(--admin-gray-text);font-size:0.85rem;" id="media-count-label">0 görsel</span>
+            </div>
+
+            <div class="media-upload-zone" id="media-upload-zone">
+                <input type="file" id="media-file-input" accept="image/*" multiple style="display:none;">
+                <div class="upload-icon">☁️</div>
+                <p style="font-weight:700;color:var(--admin-white);margin-bottom:0.5rem;">Görsel Yüklemek için Tıklayın</p>
+                <p style="color:var(--admin-gray-text);font-size:0.85rem;">PNG, JPG, WEBP · Max 2MB per file</p>
+            </div>
+
+            <div class="admin-card">
+                <h2>Yüklü Görseller</h2>
+                <p style="color:var(--admin-gray-text);font-size:0.85rem;margin-bottom:1.5rem;">Bir görsele tıklayarak URL'ini kopyalayabilir, editörde kullanabilirsiniz.</p>
+                <div class="media-grid" id="media-grid-container">
+                    <!-- Dynamically rendered -->
+                </div>
+            </div>
+        </div>
+
+        <!-- APPEARANCE PANEL -->
+        <div id="panel-appearance" class="admin-panel">
+            <div class="panel-header">
+                <h1>🎨 Tema Renkleri</h1>
+                <button class="admin-btn admin-btn-success" id="save-appearance-btn">💾 Renkleri Kaydet</button>
+            </div>
+            <div class="admin-card">
+                <h2>Renk Paleti</h2>
+                <p style="color:var(--admin-gray-text);margin-bottom:2rem;">Seçtiğiniz renkler anında ön yüze uygulanır ve kaydettiğinizde kalıcı olur.</p>
+                <div class="settings-form-grid">
+                    <div class="form-group"><label>Ana Renk (Primary) — Lacivert/Koyu Ton</label><div class="color-row"><input type="color" id="app-primary-color" value="#0a2d54"><input type="text" id="app-primary-hex" placeholder="#0a2d54"></div><p class="hint">Başlıklar, butonlar, navbar rengi</p></div>
+                    <div class="form-group"><label>İkincil Renk (Secondary) — Açık/Mavi Ton</label><div class="color-row"><input type="color" id="app-secondary-color" value="#00b4d8"><input type="text" id="app-secondary-hex" placeholder="#00b4d8"></div><p class="hint">Vurgular, ikonlar, aktif linkler</p></div>
+                    <div class="form-group"><label>Vurgu Rengi (Accent) — Sarı/Altın Ton</label><div class="color-row"><input type="color" id="app-accent-color" value="#e5c158"><input type="text" id="app-accent-hex" placeholder="#e5c158"></div><p class="hint">CTA butonları, rozetler, sayı vurguları</p></div>
+                </div>
+                <div style="margin-top:2rem;padding:1.5rem;background:rgba(0,0,0,0.2);border-radius:12px;">
+                    <p style="color:var(--admin-gray-text);font-size:0.85rem;margin-bottom:1rem;">Canlı Önizleme:</p>
+                    <div id="color-preview-bar" style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap;">
+                        <div id="prev-primary" style="width:80px;height:40px;border-radius:8px;background:#0a2d54;"></div>
+                        <div id="prev-secondary" style="width:80px;height:40px;border-radius:8px;background:#00b4d8;"></div>
+                        <div id="prev-accent" style="width:80px;height:40px;border-radius:8px;background:#e5c158;"></div>
+                        <span style="color:var(--admin-gray-text);font-size:0.8rem;">← Renk seçicileri güncelledikçe burada görürsünüz</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MENU EDITOR PANEL -->
+        <div id="panel-menu" class="admin-panel">
+            <div class="panel-header">
+                <h1>🧭 Menü Düzenleyici</h1>
+                <div style="display:flex;gap:10px;">
+                    <button class="admin-btn admin-btn-secondary" id="menu-add-item-btn">+ Öğe Ekle</button>
+                    <button class="admin-btn admin-btn-success" id="save-menu-btn">💾 Menüyü Kaydet</button>
+                </div>
+            </div>
+            <div class="admin-card">
+                <h2>Navigasyon Menüsü</h2>
+                <p style="color:var(--admin-gray-text);margin-bottom:1.5rem;">Menü öğelerinin adını ve bağlantısını düzenleyin. Sıralamak için ☰ tutacağını sürükleyin.</p>
+                <ul class="menu-list" id="menu-editor-list">
+                    <!-- Dynamically rendered -->
+                </ul>
+            </div>
+        </div>
+
+        <!-- BLOG MANAGEMENT PANEL -->
+        <div id="panel-blog" class="admin-panel">
+            <div class="panel-header">
+                <h1>📝 Blog Yazı Yönetimi</h1>
+                <button class="admin-btn admin-btn-primary" id="blog-add-btn">+ Yeni Yazı Ekle</button>
+            </div>
+            <div class="admin-card">
+                <div style="display:flex;gap:12px;margin-bottom:1.5rem;">
+                    <input type="text" id="blog-search" placeholder="🔍 Yazılarda ara..." style="flex:1;padding:0.6rem 1rem;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.15);border-radius:8px;color:var(--admin-text-primary);">
+                    <select id="blog-filter-status" style="padding:0.6rem 1rem;background:#1e293b;border:1px solid rgba(255,255,255,0.15);border-radius:8px;color:var(--admin-text-primary);">
+                        <option value="all">Tüm Durumlar</option>
+                        <option value="published">✅ Yayınlandı</option>
+                        <option value="draft">🟡 Taslak</option>
+                    </select>
+                </div>
+                <div id="blog-posts-grid" style="display:flex;flex-direction:column;gap:12px;">
+                    <!-- Posts rendered dynamically -->
+                </div>
+            </div>
+        </div>
+
+        <!-- BLOG EDITOR MODAL -->
+        <div id="blog-modal" class="admin-modal" style="display:none;">
+            <div class="admin-modal-content" style="max-width:760px;width:95%;">
+                <h3 id="blog-modal-title">Yeni Yazı</h3>
+                <input type="hidden" id="blog-edit-id" value="">
+                <div class="modal-field">
+                    <label>Makale Başlığı (SEO'ya uygun)</label>
+                    <input type="text" id="blog-title" placeholder="Örn: Modüler Su Deposu Nedir? Avantajları ve Çeşitleri">
+                </div>
+                <div class="modal-field">
+                    <label>URL Slug (otomatik oluşturulur)</label>
+                    <input type="text" id="blog-slug" placeholder="moduler-su-deposu-nedir" style="font-family:monospace;">
+                </div>
+                <div class="modal-field">
+                    <label>Meta Açıklama (SEO - 155 karakter)</label>
+                    <textarea id="blog-meta" rows="2" placeholder="Google arama sonuçlarında görünecek açıklama..."></textarea>
+                </div>
+                <div class="modal-field">
+                    <label>Kategori</label>
+                    <select id="blog-category" style="width:100%;padding:0.6rem;background:#1e293b;border:1px solid rgba(255,255,255,0.15);border-radius:8px;color:var(--admin-text-primary);">
+                        <option>Bilgi Rehberi</option>
+                        <option>Ürün Tanıtımı</option>
+                        <option>Bakım &amp; Servis</option>
+                        <option>Sektör Haberleri</option>
+                        <option>Proje Referansları</option>
+                    </select>
+                </div>
+                <div class="modal-field">
+                    <label>Kapak Görseli URL</label>
+                    <div style="display:flex;gap:10px;">
+                        <input type="text" id="blog-cover" placeholder="https://images.unsplash.com/..." style="flex:1;">
+                        <button class="admin-btn" id="select-blog-cover-btn" style="padding:0.6rem 1rem;">Seç</button>
+                    </div>
+                </div>
+                <div class="modal-field">
+                    <label>Makale İçeriği (HTML destekler)</label>
+                    <textarea id="blog-content" rows="14" placeholder="Makale metnini buraya yazın... &lt;h2&gt;, &lt;p&gt;, &lt;ul&gt; gibi HTML etiketleri kullanabilirsiniz."></textarea>
+                </div>
+                <div class="modal-field">
+                    <label>Durum</label>
+                    <select id="blog-status" style="width:100%;padding:0.6rem;background:#1e293b;border:1px solid rgba(255,255,255,0.15);border-radius:8px;color:var(--admin-text-primary);">
+                        <option value="published">✅ Yayınla</option>
+                        <option value="draft">🟡 Taslak Olarak Kaydet</option>
+                    </select>
+                </div>
+                <div class="modal-actions">
+                    <button class="admin-btn admin-btn-secondary" id="close-blog-modal">İptal</button>
+                    <button class="admin-btn admin-btn-primary" id="save-blog-post">Kaydet &amp; Yayınla</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SYSTEM & BACKUP PANEL -->
+        <div id="panel-system" class="admin-panel">
+
+            <div class="panel-header">
+                <h1>Sistem Ayarları & Veritabanı Yedekleme</h1>
+            </div>
+
+            <div class="dashboard-grid" style="grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));">
+                <div class="admin-card">
+                    <h2>Veritabanını Yedekle (Export)</h2>
+                    <p style="margin-bottom: 1.5rem; line-height: 1.5;">Yaptığınız tüm ürün ekleme, yazı güncellemeleri ve sayfa tasarımlarını bilgisayarınıza bir yedek dosyası (.json) olarak kaydedin.</p>
+                    <button class="admin-btn admin-btn-success" id="sys-export-btn" style="width: 100%;">Yedek Dosyasını İndir (.json)</button>
+                </div>
+                
+                <div class="admin-card">
+                    <h2>Yedekten Geri Yükle (Import)</h2>
+                    <p style="margin-bottom: 1.5rem; line-height: 1.5;">Daha önce bilgisayarınıza indirdiğiniz yedek (.json) dosyasını seçerek site içeriklerini tek tıkla geri yükleyin.</p>
+                    <input type="file" id="sys-import-file" accept=".json" style="display: none;">
+                    <button class="admin-btn admin-btn-primary" id="sys-import-trigger" style="width: 100%;">Yedek Dosyası Seç & Yükle</button>
+                </div>
+            </div>
+
+            <div class="admin-card" style="border-color: rgba(239, 68, 68, 0.4);">
+                <h2 style="color: var(--admin-danger);">Tehlikeli Alan</h2>
+                <p style="margin-bottom: 1.5rem; line-height: 1.5;">Sitedeki tüm özel içerikleri, ürünleri ve mesajları temizleyerek siteyi ilk kurulum ayarlarına döndürür. Bu işlem geri alınamaz.</p>
+                <button class="admin-btn admin-btn-danger" id="sys-reset-btn">Tüm Veritabanını Sıfırla</button>
+            </div>
+        </div>
+
+        <!-- USERS MANAGEMENT PANEL -->
+        <div id="panel-users" class="admin-panel">
+            <div class="panel-header">
+                <h1>👥 Kullanıcı Yönetimi</h1>
+                <button class="admin-btn admin-btn-primary" id="user-add-btn">+ Yeni Kullanıcı Ekle</button>
+            </div>
+            
+            <div class="admin-card">
+                <h2>Yönetici ve Editör Hesapları</h2>
+                <p style="color:var(--admin-gray-text); margin-bottom:1.5rem;">Atlas CMS yönetim paneline erişebilecek yetkili kullanıcıları yönetin.</p>
+                <div class="admin-table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Kullanıcı Adı</th>
+                                <th>Rol</th>
+                                <th>İşlemler</th>
+                            </tr>
+                        </thead>
+                        <tbody id="users-list-tbody">
+                            <!-- Users rendered dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="admin-toast" class="toast">Sistem Güncellendi!</div>
+
+    <!-- BUTTON EDIT MODAL -->
+    <div id="button-modal" class="admin-modal">
+        <div class="admin-modal-content">
+            <h3>Buton Tasarımı & Link Düzenleyici</h3>
+            <p>Seçilen butonun/bağlantının metnini, rengini ve linkini özelleştirin.</p>
+            <input type="hidden" id="btn-target-id" value="">
+            
+            <div class="modal-field">
+                <label>Buton Metni (İçerik)</label>
+                <input type="text" id="btn-text" placeholder="Teklif Al">
+            </div>
+            
+            <div class="modal-field">
+                <label>Buton Bağlantısı (URL veya #bölüm)</label>
+                <input type="text" id="btn-href" placeholder="#contact veya https://...">
+            </div>
+
+            <div class="modal-field">
+                <label>Arka Plan Rengi</label>
+                <div style="display:flex;gap:10px;align-items:center;">
+                    <input type="color" id="btn-bg-color-picker" style="height:40px;width:60px;border:none;background:none;cursor:pointer;">
+                    <input type="text" id="btn-bg-color-hex" placeholder="#00b4d8" style="flex:1;">
+                </div>
+            </div>
+
+            <div class="modal-field">
+                <label>Yazı Rengi</label>
+                <div style="display:flex;gap:10px;align-items:center;">
+                    <input type="color" id="btn-text-color-picker" style="height:40px;width:60px;border:none;background:none;cursor:pointer;">
+                    <input type="text" id="btn-text-color-hex" placeholder="#ffffff" style="flex:1;">
+                </div>
+            </div>
+
+            <div class="modal-field">
+                <label>Yazı Boyutu (Font Size)</label>
+                <input type="text" id="btn-font-size" placeholder="1rem veya 16px">
+            </div>
+
+            <div class="modal-field">
+                <label>Köşe Yuvarlaklığı (Border Radius)</label>
+                <input type="text" id="btn-border-radius" placeholder="8px veya 50%">
+            </div>
+
+            <div class="modal-actions" style="display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-top:1.5rem;">
+                <button class="admin-btn admin-btn-danger" id="btn-delete" style="margin-right:auto;">🗑️ Butonu Sil</button>
+                <button class="admin-btn admin-btn-primary" id="btn-add-sibling" style="background-color:#8b5cf6;">➕ Yeni Ekle</button>
+                <button class="admin-btn admin-btn-secondary" id="close-button-modal">İptal</button>
+                <button class="admin-btn admin-btn-success" id="save-button-settings">Kaydet</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- IMAGE EDIT MODAL -->
+    <div id="image-modal" class="admin-modal">
+        <div class="admin-modal-content">
+            <h3>Görsel Kaynağını Güncelle</h3>
+            <p>Seçili görselin URL adresini aşağıya girin:</p>
+            <div class="modal-field">
+                <label>Görsel Bağlantısı (URL)</label>
+                <div style="display:flex;gap:10px;">
+                    <input type="text" id="new-image-url" placeholder="https://images.unsplash.com/... veya images/tank.jpg" style="flex:1;">
+                    <button class="admin-btn" id="select-edit-image-btn" style="padding:0.6rem 1rem;">Seç</button>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="admin-btn admin-btn-secondary" id="close-image-modal">İptal</button>
+                <button class="admin-btn admin-btn-primary" id="save-image-url">Uygula</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION BUILDER SETTINGS MODAL -->
+    <div id="section-modal" class="admin-modal">
+        <div class="admin-modal-content">
+            <h3>Bölüm Görünüm Ayarları</h3>
+            <p>Seçilen bölümün arka plan özelliklerini ve sıralamasını güncelleyin.</p>
+            
+            <div class="modal-field">
+                <label>Arka Plan Rengi (Örn: #ffffff, #f8fafc, transparent)</label>
+                <input type="text" id="section-bg-color" placeholder="#ffffff">
+            </div>
+            
+            <div class="modal-field">
+                <label>Arka Plan Görseli URL (Opsiyonel)</label>
+                <div style="display:flex;gap:10px;">
+                    <input type="text" id="section-bg-image" placeholder="https://images.unsplash.com/..." style="flex:1;">
+                    <button class="admin-btn" id="select-section-bg-btn" style="padding:0.6rem 1rem;">Seç</button>
+                </div>
+            </div>
+
+            <div class="modal-field">
+                <label>Bölüm Sıralamasını Değiştir</label>
+                <div style="display: flex; gap: 10px;">
+                    <button class="admin-btn admin-btn-secondary" id="section-move-up" style="flex: 1;">Yukarı Taşı ↑</button>
+                    <button class="admin-btn admin-btn-secondary" id="section-move-down" style="flex: 1;">Aşağı Taşı ↓</button>
+                </div>
+            </div>
+
+            <div class="modal-actions">
+                <button class="admin-btn admin-btn-secondary" id="close-section-modal">İptal</button>
+                <button class="admin-btn admin-btn-primary" id="save-section-settings">Kaydet</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODULE LIBRARY PICKER MODAL -->
+    <div id="module-picker-modal" class="admin-modal">
+        <div class="admin-modal-content wide">
+            <h3>📦 Modül Kütüphanesi</h3>
+            <p>Sayfanıza eklemek istediğiniz modülü seçin. Ekledikten sonra içerikleri doğrudan düzenleyebilirsiniz.</p>
+
+            <div class="module-grid">
+                <div class="module-card" data-module="photo-text">
+                    <div class="mod-icon">🖼️📝</div>
+                    <div class="mod-name">Foto + Metin</div>
+                    <div class="mod-desc">Sol: Görsel, Sağ: Başlık & Paragraf</div>
+                </div>
+                <div class="module-card" data-module="text-photo">
+                    <div class="mod-icon">📝🖼️</div>
+                    <div class="mod-name">Metin + Foto</div>
+                    <div class="mod-desc">Sol: Başlık & Paragraf, Sağ: Görsel</div>
+                </div>
+                <div class="module-card" data-module="full-text">
+                    <div class="mod-icon">📄</div>
+                    <div class="mod-name">Tam Metin Bloğu</div>
+                    <div class="mod-desc">Ortalı büyük başlık ve paragraf alanı</div>
+                </div>
+                <div class="module-card" data-module="feature-cards">
+                    <div class="mod-icon">🃏</div>
+                    <div class="mod-name">3'lü Özellik Kartları</div>
+                    <div class="mod-desc">İkon + başlık + açıklama kartları</div>
+                </div>
+                <div class="module-card" data-module="cta-banner">
+                    <div class="mod-icon">📢</div>
+                    <div class="mod-name">CTA Bölümü</div>
+                    <div class="mod-desc">Dikkat çekici çağrı ve aksiyon butonu</div>
+                </div>
+                <div class="module-card" data-module="image-gallery">
+                    <div class="mod-icon">🖼️🖼️🖼️</div>
+                    <div class="mod-name">Görsel Galeri (3'lü)</div>
+                    <div class="mod-desc">Yan yana 3 görsel blok</div>
+                </div>
+                <div class="module-card" data-module="stats-bar">
+                    <div class="mod-icon">📊</div>
+                    <div class="mod-name">İstatistik Çubuğu</div>
+                    <div class="mod-desc">Rakam + etiket ile 4'lü stat kartları</div>
+                </div>
+                <div class="module-card" data-module="two-col-text">
+                    <div class="mod-icon">📋📋</div>
+                    <div class="mod-name">İki Kolonlu Metin</div>
+                    <div class="mod-desc">Yan yana iki metin sütunu</div>
+                </div>
+                <div class="module-card" data-module="hero-banner">
+                    <div class="mod-icon">🌟</div>
+                    <div class="mod-name">Hero Banner</div>
+                    <div class="mod-desc">Tam genişlik koyu arka planlı hero alanı</div>
+                </div>
+                <div class="module-card" data-module="faq-accordion">
+                    <div class="mod-icon">❓</div>
+                    <div class="mod-name">S.S.S. Akordeon</div>
+                    <div class="mod-desc">Açılır-kapanır soru & cevap akordeon alanı</div>
+                </div>
+                <div class="module-card" data-module="process-steps">
+                    <div class="mod-icon">🏁</div>
+                    <div class="mod-name">İş Süreci (Timeline)</div>
+                    <div class="mod-desc">01-04 numaralı adım adım süreç şeması</div>
+                </div>
+                <div class="module-card" data-module="partners-carousel">
+                    <div class="mod-icon">🤝</div>
+                    <div class="mod-name">Referans Logoları</div>
+                    <div class="mod-desc">İş ortaklarımızın logoları veya isim bulutları</div>
+                </div>
+                <div class="module-card" data-module="pricing-tables">
+                    <div class="mod-icon">💳</div>
+                    <div class="mod-name">Hizmet/Fiyat Paketleri</div>
+                    <div class="mod-desc">Popüler paket içeren 3'lü fiyat kartı</div>
+                </div>
+                <div class="module-card" data-module="testimonials-grid">
+                    <div class="mod-icon">💬⭐</div>
+                    <div class="mod-name">Müşteri Yorumları</div>
+                    <div class="mod-desc">Yıldız derecelendirmeli 3'lü müşteri kartları</div>
+                </div>
+            </div>
+
+            <div class="modal-actions" style="margin-top: 1.5rem;">
+                <button class="admin-btn admin-btn-secondary" id="close-module-modal">İptal</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PRODUCT CATALOG MODAL (ADD & EDIT) -->
+    <div id="product-modal" class="admin-modal">
+        <div class="admin-modal-content">
+            <h3 id="product-modal-title">Yeni Ürün Ekle</h3>
+            <p>Ürün kataloğuna eklenecek su deposu / mekanik sistem bilgilerini girin.</p>
+            
+            <input type="hidden" id="product-edit-index" value="-1">
+            
+            <div class="modal-field">
+                <label>Ürün Adı / Başlığı</label>
+                <input type="text" id="product-title" placeholder="Örn: Modüler Paslanmaz Çelik Su Deposu" required>
+            </div>
+            
+            <div class="modal-field">
+                <label>Ürün Açıklaması</label>
+                <textarea id="product-desc" rows="4" placeholder="Ürün teknik özellikleri ve detayları..." required></textarea>
+            </div>
+
+            <div class="modal-field">
+                <label>Görsel Bağlantısı</label>
+                <div style="display:flex;gap:10px;">
+                    <input type="text" id="product-img" placeholder="https://images.unsplash.com/..." required style="flex:1;">
+                    <button class="admin-btn" id="select-product-img-btn" style="padding:0.6rem 1rem;">Seç</button>
+                </div>
+            </div>
+
+            <div class="modal-actions">
+                <button class="admin-btn admin-btn-secondary" id="close-product-modal">İptal</button>
+                <button class="admin-btn admin-btn-primary" id="save-product-details">Ekle</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- USER MODAL (ADD & EDIT) -->
+    <div id="user-modal" class="admin-modal">
+        <div class="admin-modal-content">
+            <h3 id="user-modal-title">Yeni Kullanıcı Ekle</h3>
+            <p>Yönetim paneline erişebilecek kullanıcı bilgilerini girin.</p>
+            
+            <input type="hidden" id="user-edit-id" value="">
+            
+            <div class="modal-field">
+                <label>Kullanıcı Adı</label>
+                <input type="text" id="user-username" placeholder="Örn: ahmet" required>
+            </div>
+            
+            <div class="modal-field">
+                <label>Şifre (Parola)</label>
+                <input type="text" id="user-password" placeholder="Örn: atlas123" required>
+            </div>
+
+            <div class="modal-field">
+                <label>Yetki Rolü</label>
+                <select id="user-role" style="width:100%;padding:0.6rem;background:#1e293b;border:1px solid rgba(255,255,255,0.15);border-radius:8px;color:var(--admin-text-primary);">
+                    <option value="admin">Yönetici (Admin)</option>
+                    <option value="editor">Editör</option>
+                </select>
+            </div>
+
+            <div class="modal-actions">
+                <button class="admin-btn admin-btn-secondary" id="close-user-modal">İptal</button>
+                <button class="admin-btn admin-btn-primary" id="save-user-details">Kaydet</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MEDIA PICKER MODAL -->
+    <div id="media-picker-modal" class="admin-modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(7, 21, 39, 0.9); z-index:200000; align-items:center; justify-content:center; backdrop-filter:blur(5px);">
+        <div class="admin-modal-content" style="width:90%; max-width:1050px; height:85vh; padding:0; display:flex; flex-direction:column; overflow:hidden; border:1px solid rgba(255,255,255,0.15); background:#0b192c; border-radius:12px; box-shadow:0 25px 50px -12px rgba(0,0,0,0.6);">
+            <!-- Header -->
+            <div style="padding:1.2rem 1.5rem; border-bottom:1px solid rgba(255,255,255,0.1); display:flex; justify-content:space-between; align-items:center;">
+                <h3 style="margin:0; font-size:1.3rem; display:flex; align-items:center; gap:8px; color:white;">🖼️ Görsel / Medya Seçici</h3>
+                <span id="close-media-picker-modal" style="font-size:2rem; cursor:pointer; color:var(--admin-text-secondary); transition:0.2s;" onmouseover="this.style.color='white'" onmouseout="this.style.color='var(--admin-text-secondary)'">&times;</span>
+            </div>
+            
+            <!-- Body Split -->
+            <div style="flex:1; display:flex; overflow:hidden;">
+                <!-- Left: Media Library Grid & Upload -->
+                <div style="flex:1; display:flex; flex-direction:column; padding:1.5rem; overflow-y:auto; border-right:1px solid rgba(255,255,255,0.1); gap:1.2rem;">
+                    <!-- Upload Box -->
+                    <div id="mp-upload-zone" style="border:2px dashed #00b4d8; border-radius:10px; padding:1.5rem; text-align:center; cursor:pointer; background:rgba(0,180,216,0.03); transition:0.2s; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px;">
+                        <span style="font-size:2rem;">📤</span>
+                        <div style="font-weight:600; color:white; font-size:0.95rem;">Dosya yüklemek için tıklayın veya buraya sürükleyin</div>
+                        <div style="font-size:0.8rem; color:var(--admin-text-secondary);">Maksimum dosya boyutu: 5MB (PNG, JPG, WEBP)</div>
+                        <input type="file" id="mp-file-input" style="display:none;" accept="image/*">
+                    </div>
+
+                    <!-- Search / Filters -->
+                    <div style="display:flex; gap:10px; align-items:center;">
+                        <input type="text" id="mp-search-input" placeholder="Görsel adına göre ara..." style="width:100%; padding:0.6rem; background:#1e293b; border:1px solid rgba(255,255,255,0.1); border-radius:6px; color:white; font-size:0.9rem;">
+                    </div>
+
+                    <!-- Grid -->
+                    <div id="mp-media-grid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(130px, 1fr)); gap:15px; overflow-y:auto; flex:1; min-height:200px;">
+                        <!-- Dynamically filled -->
+                    </div>
+                </div>
+
+                <!-- Right: Selected Media Info / Settings -->
+                <div style="width:320px; background:#0f1d30; padding:1.5rem; display:flex; flex-direction:column; gap:1.5rem; overflow-y:auto;">
+                    <h4 style="margin:0; font-size:1.05rem; border-bottom:1px dashed rgba(255,255,255,0.1); padding-bottom:8px; color:white;">Detaylar & Düzenleme</h4>
+                    
+                    <div id="mp-details-empty" style="text-align:center; color:var(--admin-text-secondary); padding:3rem 0; font-size:0.9rem; display:flex; flex-direction:column; align-items:center; gap:10px;">
+                        <span style="font-size:2.5rem; opacity:0.3;">ℹ️</span>
+                        Detayları görmek veya kullanmak için soldan bir görsel seçin.
+                    </div>
+                    
+                    <div id="mp-details-active" style="display:none; flex-direction:column; gap:1.2rem;">
+                        <!-- Preview Thumbnail -->
+                        <div style="width:100%; height:150px; background:#071220; border-radius:8px; display:flex; align-items:center; justify-content:center; overflow:hidden; border:1px solid rgba(255,255,255,0.05);">
+                            <img id="mp-preview-img" style="max-width:100%; max-height:100%; object-fit:contain;">
+                        </div>
+                        
+                        <!-- Name Field -->
+                        <div class="form-group" style="margin:0;">
+                            <label style="font-size:0.8rem; color:var(--admin-text-secondary); margin-bottom:5px; display:block;">Görsel Adı</label>
+                            <input type="text" id="mp-image-name" style="padding:0.6rem; background:#1e293b; border:1px solid rgba(255,255,255,0.1); border-radius:6px; color:white; width:100%; font-size:0.9rem;">
+                        </div>
+
+                        <!-- Technical Info -->
+                        <div style="font-size:0.8rem; color:var(--admin-text-secondary); display:flex; flex-direction:column; gap:4px; padding:0.8rem; background:rgba(0,0,0,0.2); border-radius:6px;">
+                            <div><strong>Kaynak:</strong> <span id="mp-info-source" style="color:white;">N/A</span></div>
+                        </div>
+
+                        <div style="display:flex; flex-direction:column; gap:8px; margin-top:0.5rem;">
+                            <!-- Update Button -->
+                            <button id="mp-save-details-btn" class="admin-btn" style="background:#00b4d8; color:white; width:100%; padding:0.65rem; border:0; border-radius:6px; font-weight:600; font-size:0.9rem; cursor:pointer;">💾 İsmi Güncelle</button>
+                            
+                            <!-- Use Button -->
+                            <button id="mp-select-use-btn" class="admin-btn" style="background:#10b981; color:white; width:100%; padding:0.75rem; border:0; border-radius:6px; font-weight:700; font-size:0.95rem; margin-top:5px; box-shadow:0 4px 12px rgba(16,185,129,0.25); cursor:pointer;">Fotoğrafı Seç ve Kullan</button>
+
+                            <!-- Delete Button -->
+                            <button id="mp-delete-btn" class="admin-btn danger" style="width:100%; padding:0.5rem; border:0; border-radius:6px; font-size:0.85rem; margin-top:10px; cursor:pointer;">🗑️ Kütüphaneden Sil</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="database.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>
